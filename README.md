@@ -16,7 +16,9 @@ The library contains **24,349 assessed question records**. The reviewed analysis
 
 ## Reproduce the analysis
 
-Extract the software and analysis data into the same parent directory. From the software directory, run the following command with Python 3.10 or later. It uses the standard library and works offline.
+Download the v1.0.0 analysis data from Zenodo and extract the archive beside the software directory. [Dataset DOI 10.5281/zenodo.24740747](https://doi.org/10.5281/zenodo.24740747)
+
+From the software directory, run the following command with Python 3.10 or later. It uses the standard library and works offline.
 
 ```bash
 python3 scripts/reproduce_paper.py --data ../ai-science-navigator-data --output results.json
