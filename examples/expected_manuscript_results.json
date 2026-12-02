@@ -1,0 +1,116 @@
+{
+  "version": "1.0.0",
+  "landscape": {
+    "initial_assessments": {
+      "assessed": 24349,
+      "ready_A_or_B": 5642,
+      "feedback_below_3": 12579,
+      "enabling_first": 17030
+    },
+    "reviewed_progress": {
+      "paired_progress": 24260,
+      "limited_ai_progress": 5261,
+      "major_general_progress": 2481,
+      "joint_candidates": 2780,
+      "annotated_candidates": 2384,
+      "supported": 966,
+      "partial": 861,
+      "direct": 105,
+      "excluded_progress": 89
+    },
+    "S2_valid_type_and_paired": 24188
+  },
+  "blinded_review": {
+    "n_questions": 36,
+    "counts": {
+      "screened": {
+        "start": 4,
+        "worth_pursuing": 16,
+        "do_not_prioritize": 1,
+        "verifiable": 5,
+        "direct": 13
+      },
+      "control": {
+        "start": 1,
+        "worth_pursuing": 14,
+        "do_not_prioritize": 2,
+        "verifiable": 3,
+        "direct": 9
+      }
+    },
+    "favourable_endpoints": 5,
+    "exploratory_one_sided_exact_p": 0.03481819950079199
+  },
+  "planning": {
+    "proposal_pairs": 714,
+    "expert_reviewed": 362,
+    "proposal_outcomes": {
+      "feasibility": {
+        "wins": 611,
+        "ties": 27,
+        "losses": 76,
+        "preference": 0.7492997198879552,
+        "agreed": 327,
+        "kappa": 0.74328321919196
+      },
+      "actionability": {
+        "wins": 456,
+        "ties": 78,
+        "losses": 180,
+        "preference": 0.3865546218487395,
+        "agreed": 344,
+        "kappa": 0.9149891061853384
+      }
+    },
+    "startup_balanced_accuracy_gain": 0.11902006172839506,
+    "startup_ci95": [
+      0.061030900278984564,
+      0.1732761833473179
+    ],
+    "startup_holm_p": 0.0625,
+    "executability_contrasts": {
+      "E2_minus_E0": 0.07769097222222221,
+      "E2_minus_E1": -0.014178240740740736,
+      "E2_minus_E3": 0.4299045138888889
+    },
+    "executability_holm_p": {
+      "E2_minus_E0": 0.09375,
+      "E2_minus_E3": 0.09375,
+      "E2_minus_E1": 0.21875
+    }
+  },
+  "execution": {
+    "micropile": {
+      "curves": 53,
+      "baseline": 0.17587685339034828,
+      "method": 0.10894173184948272,
+      "relative_error_reduction_percent": 38.057948075922766
+    },
+    "salt": {
+      "records": 419,
+      "components": 85,
+      "baseline": 0.07266657693748295,
+      "method": 0.05576201809670524,
+      "relative_error_reduction_percent": 23.26318309354405
+    },
+    "bedload": {
+      "sites": 134,
+      "baseline": 0.5325828630559415,
+      "method": 0.5062421279414993,
+      "relative_error_reduction_percent": 4.945847292813754
+    },
+    "acoustic": {
+      "regions": 39,
+      "unit_direction_accuracy": 0.5006762831524841,
+      "scale_preserved_accuracy": 0.7940889772863599,
+      "gain_percentage_points": 29.34126941338757
+    },
+    "holm_adjusted": {
+      "acoustic_d": 1.8189894035458565e-11,
+      "b": 0.00033999966000034,
+      "a": 0.00033999966000034,
+      "c": 0.020825979174020827,
+      "archived_alloy_d": 0.125
+    }
+  }
+}

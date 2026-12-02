@@ -1,0 +1,15 @@
+{
+  "fold_freeze_id": "BLT-POOLED-134-TARGET-FREE-OUTER-FOLDS-11",
+  "source_fold_manifest_sha256": "be997e48551a64fcde598a3b27c4ecf25aa71921bf785aadfd1626bd30883848",
+  "expected_rows": 8117,
+  "expected_sites": 134,
+  "expected_source_partition_sites": {
+    "development": 107,
+    "final": 27
+  },
+  "outer_splits": 5,
+  "assignment_seed": 20260717,
+  "target_columns_allowed": [],
+  "targets_used": false
+}
+

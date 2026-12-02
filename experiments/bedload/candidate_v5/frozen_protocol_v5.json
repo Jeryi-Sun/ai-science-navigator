@@ -1,0 +1,75 @@
+{
+  "candidate_id": "BLT-SITE-OOF-ISOTONIC-CALIBRATION-CURVE-05",
+  "phase": "frozen five-fold development method lock",
+  "development_evidence_is_confirmatory": false,
+  "method_frozen_before_v5_metrics": true,
+  "data": {
+    "workbook_sha256": "915448f4e8b44de7678d5b663192a757f35f1c6483708e2cf3dfe3db46009c9b",
+    "fold_manifest_sha256": "be997e48551a64fcde598a3b27c4ecf25aa71921bf785aadfd1626bd30883848",
+    "development_only_csv_sha256": "01a94290fcc5e562103dc45ce37f3ebd61ddfe82a09ee4735d4e75835bce2233",
+    "development_rows": 6307,
+    "development_sites": 107,
+    "development_outer_folds": [0, 1, 2, 3, 4],
+    "final_rows": 1810,
+    "final_sites": 27,
+    "final_targets_used_for_v5_development": false
+  },
+  "strongest_baseline": {
+    "name": "unweighted Ridge with nested site-fold alpha selection",
+    "alpha_grid": [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0],
+    "features": [
+      "log10_Width_m",
+      "log10_Slope",
+      "log10_Q_m3_s",
+      "log10_D16_m",
+      "log10_D50_m",
+      "log10_D84_m",
+      "log10_D90_m"
+    ],
+    "training_loss": "squared error",
+    "outer_prediction_reproduction_tolerance": 1e-10
+  },
+  "method": {
+    "base": "the same nested unweighted Ridge baseline",
+    "calibration_training_predictions": "strict OOF Ridge predictions generated only within each outer-training partition; every calibration-training site is excluded from the Ridge that predicts it",
+    "calibrator": "site-balanced increasing IsotonicRegression mapping base prediction to observed log10 bedload",
+    "calibrator_hyperparameters": "none",
+    "test_application": "apply the frozen outer-training calibrator to unseen-site Ridge predictions",
+    "curve_projection": "target-free equal-weight increasing IsotonicRegression ordered by supplied log10 discharge within each unseen site",
+    "test_targets_available_to_method": false
+  },
+  "primary_metric": "mean site MAE in log10 bedload",
+  "statistics": {
+    "unit": "site",
+    "bootstrap_resamples": 50000,
+    "sign_flip_permutations": 100000,
+    "random_seed": 20260716
+  },
+  "development_gates": {
+    "relative_improvement_minimum": 0.05,
+    "bootstrap_ci95_lower_strictly_positive": true,
+    "two_sided_sign_flip_p_strictly_below": 0.05,
+    "improved_site_fraction_minimum": 0.6,
+    "projected_monotonicity_violations": 0,
+    "worst_quartile_relative_degradation_maximum": 0.02,
+    "mean_projection_adjustment_maximum_log10": 0.05,
+    "maximum_projection_adjustment_maximum_log10": 0.75
+  },
+  "final_policy": {
+    "open_allowed_only_if_all_development_gates_pass": true,
+    "single_final_evaluation": true,
+    "method_revision_after_final": false,
+    "claim_if_final_passes": "bounded improvement over the strongest same-protocol baseline for unseen-site functional bedload-curve prediction on this dataset",
+    "prohibited_claims": [
+      "universal bedload transport law",
+      "superiority on arbitrary single-point deployment",
+      "confirmation from development folds",
+      "strict byte-level final unopened before V5"
+    ]
+  },
+  "provenance": {
+    "allowed_statement": "final targets were not used for fitting, selection, diagnostics, or scoring before the one-time final evaluation",
+    "strict_byte_level_unopened_statement_allowed": false,
+    "reason": "the source workbook stores development and final rows in one worksheet and earlier loaders materialized the sheet before filtering"
+  }
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-science-navigator"
+version = "1.0.0"
+description = "Evidence-grounded scientific opportunity discovery and research planning"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+license = "MIT"
+dependencies = ["requests==2.32.3", "pymupdf==1.27.2.3", "pymupdf4llm==1.27.2.3"]
+
+[project.optional-dependencies]
+analysis = ["numpy==2.2.6", "pandas==2.2.3", "scipy==1.14.1", "scikit-learn==1.6.1", "matplotlib==3.9.3"]
+experiments = ["ai-science-navigator[analysis]", "openpyxl==3.1.5", "xgboost==3.0.2", "catboost==1.2.8", "lightgbm==4.6.0", "h5py==3.15.1"]
+ann = ["tensorflow==2.20.0"]
+semantic = ["sentence-transformers==3.4.1"]
+test = ["pytest==8.3.5"]
+
+[project.scripts]
+aiproblem-founder = "aiproblem_founder.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["aiproblem_founder*", "analysis*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

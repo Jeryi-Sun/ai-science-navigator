@@ -1,0 +1,17 @@
+{
+  "created_before_baseline_training": true,
+  "created_date": "2026-07-17",
+  "experiment_id": "BLT-SITE-PUBLISHED-BASELINE-CLOSURE-12",
+  "files": {
+    "finalize_v12_baseline_closure.py": "ddccf77d8211b9f0e8a70b12ad4a3aef63e8846a6e23e2dd4d1b5009176a3582",
+    "frozen_protocol_v12.json": "17cdb63c4a71ec8a29a59b8510561633155eb36c265718d9342c4d72d3ae6b0b",
+    "run_v12_baseline_closure.py": "824957f1e7bbad486ca2c2bbae2afdc664e713e978bf7f303a1c4aaf008997d2",
+    "run_v12_official_ann.py": "30f4e6536b81f495e18d62a56d3b009eb413ecf6a57b36446f8c1a7e2b0607d5",
+    "tests/test_run_v12_baseline_closure.py": "1647cf0f3740f66b7be1563e606dafe07356e4b76c4e6fdf83238f05410fc49e"
+  },
+  "candidate_frozen_prediction_sha256": "0acf8d68d6cdfab1cc4b09f7934584f67c7b244f3ff778015be5c233e3ac1e1a",
+  "outer_fold_manifest_sha256": "8eead56e99f6eb7bb04e88688dfd829314c6e238295b6a6f3941a299f2066267",
+  "workbook_sha256": "915448f4e8b44de7678d5b663192a757f35f1c6483708e2cf3dfe3db46009c9b",
+  "candidate_refit_allowed": false,
+  "baseline_training_started": false
+}

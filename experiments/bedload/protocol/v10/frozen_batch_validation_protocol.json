@@ -1,0 +1,125 @@
+{
+  "batch_id": "BLT-POST-V6-FROZEN-BATCH-VALIDATION-10",
+  "phase": "post-V6 reused-partition exploratory batch validation",
+  "authorization_date": "2026-07-17",
+  "development_rows": 6307,
+  "development_sites": 107,
+  "evaluation_rows": 1810,
+  "evaluation_sites": 27,
+  "known_partition_target_scoring_events_before_batch": 1,
+  "known_partition_target_scoring_events_after_batch": 2,
+  "candidate_count": 3,
+  "baseline": {
+    "name": "unweighted Ridge with nested site-fold alpha selection",
+    "alpha_grid": [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0],
+    "features": [
+      "log10_Width_m",
+      "log10_Slope",
+      "log10_Q_m3_s",
+      "log10_D16_m",
+      "log10_D50_m",
+      "log10_D84_m",
+      "log10_D90_m"
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "BLT-SITE-NESTED-CALIBRATION-ROUGHNESS-TRUST-07",
+      "source_run": "bedload_candidate_v7_107_development_20260717_v1",
+      "source_metrics_sha256": "7ddb8d52610fb381350062526f13a4b6cd57446907fc33319e3458e98c6da656",
+      "source_protocol_sha256": "b21b78593ae899d8235559d23592b56fed4ee4e93d91dd7cfe52d647adcc689b",
+      "source_code_sha256": "1618cf0ccb555279c38fc20b799dc796a6035c68917bfd155bbeb215f5b8d12c",
+      "selection_scope": "107-site development only",
+      "source_development_relative_improvement": 0.025000466855254495,
+      "config": {
+        "ridge_weighting": "unweighted",
+        "calibrator_family": "isotonic",
+        "calibration_weight": 1.0,
+        "roughness_gate_k": 0.0,
+        "projection_strength": 0.5,
+        "config_index": 64
+      }
+    },
+    {
+      "candidate_id": "BLT-SITE-OOF-MONOTONE-HGB-L1-CURVE-08",
+      "source_run": "bedload_candidate_v8_metric_aligned_screen_20260717_v1",
+      "source_metrics_sha256": "0b7cc6200df94e8a2bc6d110436c471426aa106ae443bfc2c805eba494e7dcb9",
+      "source_protocol_sha256": "8b8133c1461686c7dc7de97400c8a8e48a54a1ba3208ec1211eac9fccad714d2",
+      "source_code_sha256": "d1306bb50205965382cc546ea858d17bdaaa326e58dc08f0087a6f7e4a15625f",
+      "selection_scope": "107-site development screen only; non-nested winner",
+      "source_development_relative_improvement": 0.06204025530955954,
+      "config": {
+        "family": "monotone_hgb_l1",
+        "loss": "absolute_error",
+        "monotonic_cst": [1],
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "random_state": 20260717,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 300,
+        "l2_regularization": 0.0,
+        "calibration_weight": 1.0,
+        "projection_strength": 1.0,
+        "config_index": 12
+      }
+    },
+    {
+      "candidate_id": "BLT-SITE-OOF-REGIME-ISOTONIC-BLEND25-CURVE-09B",
+      "source_run": "bedload_candidate_v9b_regime_calibration_screen_20260717_v1",
+      "source_metrics_sha256": "65eec597df72e22cb3518a1b73f997d68469efc6a785a67dcb952397fa47ec0e",
+      "source_protocol_sha256": "d21269ce9d3a67d94b3ec90ce90bcaf72e149f7df852bbcddf4c77ce1f77629b",
+      "source_code_sha256": "7aa9fa5046eec370a8bb154487fd6d223c89239c2ade93298e4a82a9f79bcc2f",
+      "selection_scope": "107-site development screen only; non-nested winner",
+      "source_development_relative_improvement": 0.05827282300597661,
+      "config": {
+        "cluster_count": 2,
+        "regime_calibration_blend": 0.25,
+        "calibration_weight": 1.0,
+        "projection_strength": 1.0,
+        "kmeans_random_state": 20260717,
+        "kmeans_n_init": 20,
+        "minimum_training_sites_per_regime": 5
+      }
+    }
+  ],
+  "statistics": {
+    "unit": "site",
+    "bootstrap_resamples": 50000,
+    "sign_flip_permutations": 100000,
+    "familywise_alpha": 0.05,
+    "comparison_count": 3,
+    "random_seed": 20260717
+  },
+  "exploratory_gates": {
+    "relative_improvement_minimum": 0.05,
+    "bootstrap_ci95_lower_strictly_positive": true,
+    "bonferroni_simultaneous_ci_lower_strictly_positive": true,
+    "holm_adjusted_two_sided_sign_flip_p_strictly_below": 0.05,
+    "improved_site_fraction_minimum": 0.6,
+    "projected_monotonicity_violations": 0,
+    "worst_quartile_relative_degradation_maximum": 0.02,
+    "mean_projection_adjustment_maximum_log10": 0.05,
+    "maximum_projection_adjustment_maximum_log10": 0.75
+  },
+  "open_policy": {
+    "all_candidates_scored_in_one_process": true,
+    "post_v6_batch_open_count": 1,
+    "rerun_allowed_after_ledger": false,
+    "method_revision_after_open_allowed": false,
+    "confirmatory_claim_allowed": false
+  },
+  "claim_policy": {
+    "positive_status": "exploratory_validation_positive_after_reuse",
+    "negative_status": "exploratory_validation_negative_or_inconclusive",
+    "allowed_claim_if_positive": "on the reused 27-site partition, the frozen candidate showed exploratory improvement over the frozen same-protocol Ridge baseline under multiplicity-adjusted site-level analysis",
+    "prohibited_claims": [
+      "independent final confirmation",
+      "final-confirmed SOTA",
+      "universal bedload transport law",
+      "superiority on arbitrary single-point deployment",
+      "untouched 27-site validation",
+      "permission to retune or rerun on the 27-site partition"
+    ]
+  }
+}
+

@@ -1,0 +1,72 @@
+{
+  "created_at_utc": "2026-07-17T01:48:44.454658+00:00",
+  "candidate_id": "BLT-SITE-OOF-ISOTONIC-SHRINK80-CURVE-06",
+  "phase": "one-time 27-site final confirmation",
+  "v6_protocol_sha256": "c72921e7faa5f29ed9d4da1f64843ec0e3363f91f7c4143ce0f9036957e232a6",
+  "final_code_sha256": "350a0ea623174b9fa8d3f08f0997010e2eb0642a3e69cfe9b6ef861be24c6eb9",
+  "final_open_count": 1,
+  "method_revision_after_final": false,
+  "base_metrics": {
+    "rows": 1810,
+    "sites": 27,
+    "mean_site_mae_log10": 0.5014059880124822,
+    "median_site_mae_log10": 0.40389471275897,
+    "row_mae_log10": 0.4840979367990416,
+    "row_rmse_log10": 0.6016537665314969,
+    "within_factor_2_fraction": 0.36629834254143645,
+    "within_factor_10_fraction": 0.9033149171270718,
+    "worst_quartile_site_mae_log10": 0.8086974375270931
+  },
+  "candidate_metrics": {
+    "rows": 1810,
+    "sites": 27,
+    "mean_site_mae_log10": 0.48835780423461245,
+    "median_site_mae_log10": 0.4309418316248494,
+    "row_mae_log10": 0.49338864265187554,
+    "row_rmse_log10": 0.6160497210133075,
+    "within_factor_2_fraction": 0.36464088397790057,
+    "within_factor_10_fraction": 0.905524861878453,
+    "worst_quartile_site_mae_log10": 0.8220461907190819
+  },
+  "relative_improvement": 0.026023190966648128,
+  "paired_site_statistics": {
+    "sites": 27,
+    "mean_improvement": 0.013048183777869662,
+    "median_improvement": 0.01089048864837594,
+    "improved_site_count": 17,
+    "improved_site_fraction": 0.6296296296296297,
+    "bootstrap_ci95": [
+      -0.01075459794741975,
+      0.03701154386859334
+    ],
+    "sign_flip_two_sided_p": 0.3051669483305167,
+    "bootstrap_resamples": 50000,
+    "sign_flip_permutations": 100000
+  },
+  "worst_quartile_relative_degradation": 0.016506486323003333,
+  "projection": {
+    "comparisons": 1783,
+    "monotonicity_violations": 0,
+    "mean_absolute_adjustment": 0.03548147080073028,
+    "maximum_absolute_adjustment": 0.5935932494278748
+  },
+  "gate_results": {
+    "relative_improvement": false,
+    "bootstrap_ci": false,
+    "sign_flip_p": false,
+    "improved_site_fraction": true,
+    "projected_monotonicity": true,
+    "worst_quartile": true,
+    "mean_projection_adjustment": true,
+    "max_projection_adjustment": true
+  },
+  "all_final_gates_pass": false,
+  "claim_status": "final_negative_or_inconclusive_terminal",
+  "allowed_claim_if_passed": "bounded improvement over the strongest same-protocol baseline for unseen-site functional bedload-curve prediction on this dataset",
+  "prohibited_claims": [
+    "confirmation from development folds",
+    "universal bedload transport law",
+    "arbitrary single-point deployment",
+    "strict byte-level final unopened before V5"
+  ]
+}

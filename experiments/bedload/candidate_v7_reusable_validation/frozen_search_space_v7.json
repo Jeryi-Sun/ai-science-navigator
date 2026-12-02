@@ -1,0 +1,66 @@
+{
+  "candidate_id": "BLT-SITE-NESTED-CALIBRATION-ROUGHNESS-TRUST-07",
+  "phase": "107-site-only nested development search",
+  "development_evidence_is_confirmatory": false,
+  "post_v6_failure_diagnostic_informed_search": true,
+  "data": {
+    "development_only_csv_sha256": "01a94290fcc5e562103dc45ce37f3ebd61ddfe82a09ee4735d4e75835bce2233",
+    "fold_manifest_sha256": "be997e48551a64fcde598a3b27c4ecf25aa71921bf785aadfd1626bd30883848",
+    "development_rows": 6307,
+    "development_sites": 107,
+    "development_outer_folds": [0, 1, 2, 3, 4],
+    "v2_predictions_sha256": "075e9bf72c58c9865f9d9653de47152d90442a606f9955bdaf85c57ec5c58ec7",
+    "final_or_validation_targets_used": false
+  },
+  "strong_baseline_search": {
+    "name": "nested-selected Ridge weighting with nested site-fold alpha selection",
+    "ridge_alpha_grid": [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0],
+    "row_weightings": ["unweighted", "site_balanced"],
+    "selection_metric": "mean site MAE in log10 bedload",
+    "unweighted_ridge_reproduction_tolerance": 1e-10
+  },
+  "candidate_search": {
+    "calibrator_families": ["positive_affine", "isotonic"],
+    "calibrator_training": "site-balanced calibration on strict OOF Ridge predictions from inner-training sites only",
+    "calibration_weights": [0.25, 0.5, 0.75, 1.0],
+    "roughness_gate_k": [0.0, 2.0, 5.0],
+    "roughness_gate": "for each unseen site, exp(-k * fraction of adjacent decreases in base predictions ordered by supplied discharge); targets unavailable",
+    "soft_projection_strengths": [0.0, 0.5, 1.0],
+    "soft_projection": "convex blend between the raw gated calibration prediction and its target-free increasing isotonic curve projection",
+    "config_count": 144,
+    "selection": "select the complete configuration only by inner grouped folds inside each outer-training partition; tie-break by frozen config order"
+  },
+  "primary_metric": "mean site MAE in log10 bedload",
+  "statistics": {
+    "unit": "site",
+    "bootstrap_resamples": 50000,
+    "sign_flip_permutations": 100000,
+    "random_seed": 20260717
+  },
+  "development_gates_before_single_27_site_evaluation": {
+    "relative_improvement_minimum": 0.07,
+    "bootstrap_ci95_lower_strictly_positive": true,
+    "two_sided_sign_flip_p_strictly_below": 0.05,
+    "improved_site_fraction_minimum": 0.65,
+    "worst_quartile_relative_degradation_maximum": 0.0,
+    "unweighted_ridge_reproduction_maximum_absolute_difference": 1e-10
+  },
+  "single_27_site_policy": {
+    "evaluation_allowed_only_if_all_development_gates_pass": true,
+    "evaluation_count_maximum_for_v7": 1,
+    "method_revision_after_v7_evaluation": false,
+    "second_v7_evaluation": false,
+    "status_of_future_score": "single frozen post-V6 evaluation on a previously exposed 27-site partition",
+    "new_external_test_required_for_confirmatory_claim": true
+  },
+  "excluded_repeated_failures": [
+    "ANN ensemble expansion",
+    "Euclidean static-descriptor local-trust residual",
+    "generic functional residual forests",
+    "additive spline",
+    "quadratic power law",
+    "monotone histogram gradient boosting",
+    "unconditional larger neural model",
+    "post-selection tuning on the 27-site score"
+  ]
+}

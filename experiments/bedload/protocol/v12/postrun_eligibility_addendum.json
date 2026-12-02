@@ -1,0 +1,15 @@
+{
+  "audit_date": "2026-07-17",
+  "candidate_or_baseline_predictions_changed": false,
+  "claim_status_after_audit": "same_protocol_published_baseline_superiority_supported_bounded",
+  "paper": {
+    "doi": "10.1002/saj2.70240",
+    "official_code_record": "https://zenodo.org/records/16934092",
+    "title": "Integrating empirical and AI approaches for sediment load prediction: Comparative insights and model development"
+  },
+  "official_code_md5": "882d5ddf25b75df7612763a873134e82",
+  "test_windows": 382,
+  "test_windows_matching_target_sliding_sequence": 382,
+  "eligibility_status": "excluded_test_target_lag_and_different_input_contract",
+  "reason": "The published bed-load WANN and companion models use two preceding standardized true bed-load values to predict the next value, not the frozen seven exogenous inputs; same-protocol use would require held-out targets."
+}

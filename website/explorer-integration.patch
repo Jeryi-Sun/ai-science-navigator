@@ -1,0 +1,89 @@
+--- a/observatory_app/server.py
++++ b/observatory_app/server.py
+@@ -60,0 +61 @@
++from observatory_app import paper_site  # noqa: E402
+@@ -144,0 +146,9 @@
++        self.paper = None
++        paper_data = paper_site.default_data()
++        if library_only or (library.db_path().is_file() and (paper_data / "manifest.json").is_file()):
++            with contextlib.closing(library.connect()) as conn:
++                meta = library.metadata(conn)
++                if library_only and meta.get("public_edition") is not True:
++                    raise ConfigError("A reviewed public database is required in library-only mode")
++                if meta.get("release_id") == os.environ.get("OBSERVATORY_PAPER_SOURCE_RELEASE") and (paper_data / "manifest.json").is_file():
++                    self.paper = paper_site.PaperSite(paper_data, library_url="/")
+@@ -146,3 +155,0 @@
+-            with contextlib.closing(library.connect()) as conn:
+-                if library.metadata(conn).get("public_edition") is not True:
+-                    raise ConfigError("A reviewed public database is required in library-only mode")
+@@ -719,0 +727,2 @@
++            if self.state.paper and name == "explore":
++                html = html.replace("<html ", "<html data-paper-materials ", 1)
+@@ -750,0 +760,4 @@
++        if state.paper and (path == "/paper" or path.startswith("/paper/")):
++            status, mime, body, headers = state.paper.response(path, qs)
++            self._respond(body, mime, status, csp=paper_site.STYLE_POLICY, extra=headers)
++            return
+@@ -756,0 +770,5 @@
++            public_view = paper_site.public_fields if state.library_only else None
++
++            def respond(value):
++                self._json(public_view(value) if public_view else value)
++
+@@ -757,0 +776,2 @@
++                if public_view and {"source_cohort", "source_model"}.intersection(qs):
++                    raise ValueError("Unsupported public filter")
+@@ -759 +779 @@
+-                    self._json(library.query(conn, qs))
++                    respond(library.query(conn, qs))
+@@ -761 +781 @@
+-                    self._json(library.stats(conn, qs))
++                    respond(library.stats(conn, qs))
+@@ -763 +783 @@
+-                    chunks, fmt = library.export(conn, qs, stream=True)
++                    chunks, fmt = library.export(conn, qs, stream=True, project=public_view)
+@@ -782 +802 @@
+-                    self._json({"status": "ok", "problems_total": meta["record_count"],
++                    respond({"status": "ok", "problems_total": meta["record_count"],
+@@ -785 +805 @@
+-                    self._json(library.routes(conn, qs, gaps=path == "/api/gaps"))
++                    respond(library.routes(conn, qs, gaps=path == "/api/gaps"))
+@@ -791 +811 @@
+-                        self._json(record)
++                        respond(record)
+--- a/observatory_app/static/explore.js
++++ b/observatory_app/static/explore.js
+@@ -24,0 +25 @@
++ if(!Object.hasOwn(base.facets,key))return document.createDocumentFragment();
+@@ -65,0 +67,3 @@
++ if(document.documentElement.hasAttribute('data-paper-materials')){
++  root.firstElementChild.append(el('a',{href:'/paper',text:'Research data and reviewed question assessments'}));
++ }
+--- a/observatory_app/static/navigator.js
++++ b/observatory_app/static/navigator.js
+@@ -85,0 +86,4 @@
++ if(document.documentElement.hasAttribute('data-paper-materials')){
++  const query=new URLSearchParams({item_id:p.item_id});
++  root.append(el('p',{},[el('a',{href:`/paper?${query}`,text:'Compare the reviewed assessment'})]));
++ }
+@@ -114,0 +119,6 @@
++ if(document.documentElement.hasAttribute('data-library-only')){
++  root.append(section('Record identifiers',[
++   textBlock('Release',p.release_id),textBlock('Item ID',p.item_id),
++  ]));
++  return root;
++ }
+--- a/observatory_app/library.py
++++ b/observatory_app/library.py
+@@ -414 +414 @@
+-def export(conn, qs, *, stream=False):
++def export(conn, qs, *, stream=False, project=None):
+@@ -421,0 +422,2 @@
++    if project:
++        fields = tuple(project(dict.fromkeys(fields)))
+@@ -438,0 +441,2 @@
++                if project:
++                    row = project(row)
+@@ -446,0 +451,2 @@
++                if project:
++                    row = project(row)

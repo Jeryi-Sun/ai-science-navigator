@@ -1,0 +1,22 @@
+{
+  "screen_id": "BLT-OOF-MONOTONE-L1-CALIBRATION-SCREEN-08",
+  "phase": "107-site-only metric-alignment screen",
+  "development_predictions_sha256": "da3e7da3794a7c8b2bf664848ff79bb59899fd3d8564ad750d31d95c42107b82",
+  "calibrators": {
+    "isotonic_l2": [{}],
+    "positive_affine": [{}],
+    "monotone_hgb_l1": {
+      "max_leaf_nodes": [3, 5, 9],
+      "min_samples_leaf": [30, 100, 300],
+      "l2_regularization": [0.0, 1.0],
+      "learning_rate": 0.05,
+      "max_iter": 200,
+      "random_state": 20260717
+    }
+  },
+  "calibration_weights": [0.5, 0.75, 1.0],
+  "projection_strengths": [0.0, 0.5, 1.0],
+  "record_count": 180,
+  "selection_status": "development screen only; a winner requires a separate nested runner",
+  "final_or_validation_partition_accessed": false
+}

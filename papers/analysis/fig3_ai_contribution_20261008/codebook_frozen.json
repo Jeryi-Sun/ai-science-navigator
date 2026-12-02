@@ -1,0 +1,100 @@
+{
+  "version": "ai_contribution_v1_20261008",
+  "unit": "The primary prospective AI output that advances a specific remaining target of the named scientific question",
+  "status": "frozen_after_60_record_calibration",
+  "categories": [
+    {
+      "id": "mechanism_law",
+
+      "name_en": "Mechanism and law identification",
+      "definition": "AI produces an explicit relation, governing equation, mechanistic structure or discriminating scientific hypothesis addressing an unresolved relation. Predictive accuracy or feature importance alone does not establish a causal mechanism.",
+      "boundary": "If AI only predicts a variable to help test a mechanism, label the actual output prediction_modeling and alignment partial. Counterfactual effect estimation belongs here only with retained identification support; otherwise do not invent causality.",
+      "literature": [
+        "10.1073/pnas.1517384113",
+        "pmlr-v70-shalit17a"
+      ]
+    },
+    {
+      "id": "prediction_modeling",
+
+      "name_en": "Prediction and system modelling",
+      "definition": "AI outputs a quantitative property, response, future state, field, trajectory or surrogate dynamics under the conditions or scales specified in the question.",
+      "boundary": "A surrogate supports the remaining scientific target only when its output and covered conditions match that target; a risk score is not a demonstrated intervention benefit. Mere generic accuracy improvement is not an identified residual target.",
+      "literature": [
+        "10.1126/science.adi2336"
+      ]
+    },
+    {
+      "id": "inference_reconstruction",
+
+      "name_en": "Scientific inference and reconstruction",
+      "definition": "AI recovers, identifies or attributes a previously unresolved structure, signal, latent parameter, source, spatial pattern or scientific entity from available observations.",
+      "boundary": "Use for observation-to-hidden-state or measurement-reconstruction questions. Use prediction_modeling for forward property/response forecasts, and mechanism_law for explanatory relationships rather than identification alone.",
+      "literature": [
+        "10.1038/s41592-018-0216-7"
+      ]
+    },
+    {
+      "id": "design_optimization",
+
+      "name_en": "Goal-directed design and optimization",
+      "definition": "AI produces or selects a material, molecule, geometry, formulation, device or static configuration to satisfy the named functional or joint performance constraints beyond retained prior results.",
+      "boundary": "A property predictor is partial unless it is connected by the input evidence to producing/selecting the desired object. Do not add unnamed constraints. Physical validation can remain necessary without making the proposed design output merely research assistance.",
+      "literature": [
+        "10.1038/s41586-025-08628-5"
+      ]
+    },
+    {
+      "id": "intervention_control",
+
+      "name_en": "Intervention selection and closed-loop control",
+      "definition": "AI outputs an action, intervention choice or adaptive policy intended to change a named scientific/system outcome, with a task-relevant feedback or effect-assessment basis in the record.",
+      "boundary": "Forecasting outcomes, diagnosing disease or recommending a trial does not itself demonstrate improved outcomes. Separate a policy output from evidence of policy effectiveness; no operational medical or biological instructions.",
+      "literature": [
+        "10.1038/s41586-021-04301-9",
+        "pmlr-v70-shalit17a"
+      ]
+    },
+    {
+      "id": "algorithm_construction",
+
+      "name_en": "Algorithm discovery and verifiable construction",
+      "definition": "AI produces a mathematical construction, algorithm, proof candidate, certificate or computational procedure whose core correctness/performance can be checked against the named objective.",
+      "boundary": "Distinguish verifier-checkable scientific objects from writing routine code, planning, summarizing papers or claiming a proof from empirical predictive performance. For physical object designs use design_optimization.",
+      "literature": [
+        "10.1038/s41586-022-05172-4"
+      ]
+    }
+  ],
+  "alignment": {
+    "direct": "The specific model output addresses the retained remaining scientific target itself, and the record supports relevant input, measurable output and feedback. This is a prospective candidate, not a measured gain or feasibility certification.",
+    "partial": "A concrete supported AI output contributes an essential subpart or proxy but leaves an explicit scientific step between that output and the retained target. State that step.",
+    "unsupported": "Current inputs do not support an incremental AI output aligned to a concrete within-question residual target; leave category, ai_output_zh and incremental_value_zh null and preserve the reason. Not a claim of permanent impossibility."
+  },
+  "target_basis": [
+    "documented_residual",
+    "question_only",
+    "unresolved"
+  ],
+  "target_issues": [
+    "none",
+    "generic_validation_only",
+    "scope_extension_only",
+    "evidence_conflict",
+    "insufficient_evidence",
+    "no_remaining_target",
+    "outside_codebook"
+  ],
+  "assignment_rules": [
+    "Code the concrete output AI could add relative to retained results, not the original question type, the most fashionable model family, or a generic research-start action.",
+    "A documented deficit on a named subgroup, condition, output or measurable target can support improvement on an existing task when feedback is retained. Existing models do not by themselves eliminate incremental research space. Generic better-accuracy wording without a specified retained deficit is insufficient.",
+    "Use one primary category. Multiple tools are not multiple scientific opportunities. Preserve compound target details in text.",
+    "documented_residual requires a retained achievement and a specific remaining part of the named question. question_only means the question is concrete but available progress records cannot locate a residual part. Keep these populations separate in reporting.",
+    "A/B readiness belongs to the original question and does not establish readiness of every inferred residual target. Relevant data/simulator/verifier evidence must be examined.",
+    "General Lv1 is retrieval non-detection. Do not call such a target unstudied or a verified gap. No level changes.",
+    "The six categories are an operational synthesis for this study, supported by examples in primary research; no cited paper established or validated this exact taxonomy.",
+    "Preserve evidence conflicts and input flags. When a historical AI role merely repeats an already achieved component, do not label it incremental without a supported difference. Historical roles are leads, not a whitelist: formulate a new prospective output when the retained dossier actually supports its input, objective and feedback, even if the old role omitted it.",
+    "Literature exemplars justify category meaning only; they are not new evidence for any library question. No per-question searches or new experiments.",
+    "The old 60-item target pilot has a different classification unit. Re-annotate its records under this protocol, preserve the original pilot, and do not merge old labels into new counts."
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "rank": 8,
+    "item_id": "gt19-floorplanning-core-subproblem-smoke",
+    "canonical_problem": "Floorplanning of computer chips for performance, power, and area co-optimization",
+    "domain": "Electronic design automation",
+    "topic_id": "GT19",
+    "source_run_id": "ground-truth19"
+  }
+]

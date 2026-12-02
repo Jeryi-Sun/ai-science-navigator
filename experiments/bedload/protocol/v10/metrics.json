@@ -1,0 +1,216 @@
+{
+  "allowed_claim_if_positive": "on the reused 27-site partition, the frozen candidate showed exploratory improvement over the frozen same-protocol Ridge baseline under multiplicity-adjusted site-level analysis",
+  "any_candidate_passed_all_exploratory_gates": false,
+  "base_metrics": {
+    "mean_site_mae_log10": 0.5014059880124822,
+    "median_site_mae_log10": 0.40389471275897,
+    "row_mae_log10": 0.4840979367990416,
+    "row_rmse_log10": 0.6016537665314969,
+    "rows": 1810,
+    "sites": 27,
+    "within_factor_10_fraction": 0.9033149171270718,
+    "within_factor_2_fraction": 0.36629834254143645,
+    "worst_quartile_site_mae_log10": 0.8086974375270931
+  },
+  "batch_code_sha256": "05614ae324b34631ad709c27c2cbcc9ca9bb71a702e2d2105956cd1e16d79013",
+  "batch_id": "BLT-POST-V6-FROZEN-BATCH-VALIDATION-10",
+  "batch_protocol_sha256": "ab97bb5550dcbda84178464499195d5bec65b906b18b3d27d61350bffd2d4d68",
+  "candidates": {
+    "BLT-SITE-NESTED-CALIBRATION-ROUGHNESS-TRUST-07": {
+      "all_exploratory_gates_pass": false,
+      "candidate_id": "BLT-SITE-NESTED-CALIBRATION-ROUGHNESS-TRUST-07",
+      "candidate_metrics": {
+        "mean_site_mae_log10": 0.49003332935237814,
+        "median_site_mae_log10": 0.4297839607299017,
+        "row_mae_log10": 0.5010957180459643,
+        "row_rmse_log10": 0.6262163287956019,
+        "rows": 1810,
+        "sites": 27,
+        "within_factor_10_fraction": 0.901657458563536,
+        "within_factor_2_fraction": 0.35082872928176795,
+        "worst_quartile_site_mae_log10": 0.8269364708841553
+      },
+      "claim_status": "exploratory_validation_negative_or_inconclusive",
+      "gate_results": {
+        "bonferroni_simultaneous_bootstrap_ci": false,
+        "bootstrap_ci95": false,
+        "holm_sign_flip_p": false,
+        "improved_site_fraction": false,
+        "max_projection_adjustment": true,
+        "mean_projection_adjustment": true,
+        "projected_monotonicity": false,
+        "relative_improvement": false,
+        "worst_quartile": false
+      },
+      "paired_site_statistics": {
+        "bonferroni_simultaneous_bootstrap_ci": [
+          -0.021592370135187684,
+          0.045416110284036505
+        ],
+        "bootstrap_ci95": [
+          -0.01593053022650274,
+          0.03891781793221417
+        ],
+        "bootstrap_resamples": 50000,
+        "comparison_count": 3,
+        "familywise_alpha": 0.05,
+        "improved_site_count": 16,
+        "improved_site_fraction": 0.5925925925925926,
+        "mean_improvement": 0.011372658660103981,
+        "median_improvement": 0.013613110810469897,
+        "sign_flip_permutations": 100000,
+        "sign_flip_two_sided_p_holm": 1.0,
+        "sign_flip_two_sided_p_raw": 0.4352756472435276,
+        "sites": 27
+      },
+      "prediction_column": "v7_prediction",
+      "projection": {
+        "comparisons": 1783,
+        "maximum_absolute_adjustment": 0.3251557997574742,
+        "mean_absolute_adjustment": 0.01880292041120927,
+        "monotonicity_violations": 268
+      },
+      "relative_improvement": 0.02268153738088364,
+      "worst_quartile_relative_degradation": 0.02255359360706665
+    },
+    "BLT-SITE-OOF-MONOTONE-HGB-L1-CURVE-08": {
+      "all_exploratory_gates_pass": false,
+      "candidate_id": "BLT-SITE-OOF-MONOTONE-HGB-L1-CURVE-08",
+      "candidate_metrics": {
+        "mean_site_mae_log10": 0.4863263186857967,
+        "median_site_mae_log10": 0.42920858047546906,
+        "row_mae_log10": 0.5006093624819161,
+        "row_rmse_log10": 0.6293776200672344,
+        "rows": 1810,
+        "sites": 27,
+        "within_factor_10_fraction": 0.9,
+        "within_factor_2_fraction": 0.35082872928176795,
+        "worst_quartile_site_mae_log10": 0.828673523949296
+      },
+      "claim_status": "exploratory_validation_negative_or_inconclusive",
+      "gate_results": {
+        "bonferroni_simultaneous_bootstrap_ci": false,
+        "bootstrap_ci95": false,
+        "holm_sign_flip_p": false,
+        "improved_site_fraction": false,
+        "max_projection_adjustment": true,
+        "mean_projection_adjustment": true,
+        "projected_monotonicity": true,
+        "relative_improvement": false,
+        "worst_quartile": false
+      },
+      "paired_site_statistics": {
+        "bonferroni_simultaneous_bootstrap_ci": [
+          -0.02407766816362238,
+          0.054938987298539424
+        ],
+        "bootstrap_ci95": [
+          -0.01686275739508049,
+          0.04748807235873597
+        ],
+        "bootstrap_resamples": 50000,
+        "comparison_count": 3,
+        "familywise_alpha": 0.05,
+        "improved_site_count": 15,
+        "improved_site_fraction": 0.5555555555555556,
+        "mean_improvement": 0.015079669326685459,
+        "median_improvement": 0.009587230271779434,
+        "sign_flip_permutations": 100000,
+        "sign_flip_two_sided_p_holm": 1.0,
+        "sign_flip_two_sided_p_raw": 0.3807861921380786,
+        "sites": 27
+      },
+      "prediction_column": "v8_prediction",
+      "projection": {
+        "comparisons": 1783,
+        "maximum_absolute_adjustment": 0.6305552756229764,
+        "mean_absolute_adjustment": 0.03840589749917084,
+        "monotonicity_violations": 0
+      },
+      "relative_improvement": 0.03007476912363894,
+      "worst_quartile_relative_degradation": 0.024701557709008694
+    },
+    "BLT-SITE-OOF-REGIME-ISOTONIC-BLEND25-CURVE-09B": {
+      "all_exploratory_gates_pass": false,
+      "candidate_id": "BLT-SITE-OOF-REGIME-ISOTONIC-BLEND25-CURVE-09B",
+      "candidate_metrics": {
+        "mean_site_mae_log10": 0.48946208104732175,
+        "median_site_mae_log10": 0.44248433652576863,
+        "row_mae_log10": 0.49888908289463096,
+        "row_rmse_log10": 0.6247073361060655,
+        "rows": 1810,
+        "sites": 27,
+        "within_factor_10_fraction": 0.9049723756906077,
+        "within_factor_2_fraction": 0.3552486187845304,
+        "worst_quartile_site_mae_log10": 0.8255925671794808
+      },
+      "claim_status": "exploratory_validation_negative_or_inconclusive",
+      "gate_results": {
+        "bonferroni_simultaneous_bootstrap_ci": false,
+        "bootstrap_ci95": false,
+        "holm_sign_flip_p": false,
+        "improved_site_fraction": true,
+        "max_projection_adjustment": true,
+        "mean_projection_adjustment": true,
+        "projected_monotonicity": true,
+        "relative_improvement": false,
+        "worst_quartile": false
+      },
+      "paired_site_statistics": {
+        "bonferroni_simultaneous_bootstrap_ci": [
+          -0.024775009910393532,
+          0.04757686442923534
+        ],
+        "bootstrap_ci95": [
+          -0.01812459629368444,
+          0.041389588825967764
+        ],
+        "bootstrap_resamples": 50000,
+        "comparison_count": 3,
+        "familywise_alpha": 0.05,
+        "improved_site_count": 17,
+        "improved_site_fraction": 0.6296296296296297,
+        "mean_improvement": 0.011943906965160464,
+        "median_improvement": 0.006593738640634561,
+        "sign_flip_permutations": 100000,
+        "sign_flip_two_sided_p_holm": 1.0,
+        "sign_flip_two_sided_p_raw": 0.44514554854451455,
+        "sites": 27
+      },
+      "prediction_column": "v9b_prediction",
+      "projection": {
+        "comparisons": 1783,
+        "maximum_absolute_adjustment": 0.6605950901431452,
+        "mean_absolute_adjustment": 0.03756454258297505,
+        "monotonicity_violations": 0
+      },
+      "relative_improvement": 0.023820830326547804,
+      "worst_quartile_relative_degradation": 0.020891780866835855
+    }
+  },
+  "claim_status": "exploratory_validation_negative_or_inconclusive",
+  "confirmatory_claim_allowed": false,
+  "created_at_utc": "2026-07-17T03:29:26.874114+00:00",
+  "evaluation_partition_reused_after_v6": true,
+  "holm_adjusted_sign_flip_p_values": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "known_partition_target_scoring_events_after_batch": 2,
+  "phase": "post-V6 reused-partition exploratory batch validation",
+  "post_v6_batch_open_count": 1,
+  "prohibited_claims": [
+    "independent final confirmation",
+    "final-confirmed SOTA",
+    "universal bedload transport law",
+    "superiority on arbitrary single-point deployment",
+    "untouched 27-site validation",
+    "permission to retune or rerun on the 27-site partition"
+  ],
+  "raw_sign_flip_p_values": [
+    0.4352756472435276,
+    0.3807861921380786,
+    0.44514554854451455
+  ]
+}

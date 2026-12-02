@@ -1,0 +1,14 @@
+[
+  {
+    "rank": 135,
+    "canonical_problem": "How do carbon emissions from permafrost thaw and Arctic wildfires affect the remaining global carbon budget to meet the 1.5 °C or 2 °C climate targets?",
+    "domain": "Atmospheric Science",
+    "candidate_count": 1,
+    "source_count": 1,
+    "aliases": [],
+    "supporting_source_ids": [
+      "https://doi.org/10.1073/pnas.2100163118"
+    ],
+    "topic_id": "T11333"
+  }
+]

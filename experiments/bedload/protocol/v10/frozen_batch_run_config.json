@@ -1,0 +1,32 @@
+{
+  "batch_id": "BLT-POST-V6-FROZEN-BATCH-VALIDATION-10",
+  "created_date": "2026-07-17",
+  "execution_environment": "runs/experiments/bedload_baseline_reproduction_20260716_v1/env/tf215/bin/python",
+  "server_output_root": "runs/experiments/bedload_candidate_v10_post_v6_batch_validation_20260717_v1",
+  "pre_open_rehearsal_root": "runs/experiments/bedload_candidate_v10_post_v6_batch_validation_rehearsal_20260717_v1",
+  "post_v6_batch_open_count_before_run": 0,
+  "known_partition_target_scoring_events_before_batch": 1,
+  "candidate_count": 3,
+  "all_candidates_scored_in_one_process": true,
+  "rerun_allowed_after_batch_open": false,
+  "method_revision_after_batch_open": false,
+  "confirmatory_claim_allowed": false,
+  "expected_sha256": {
+    "development_csv": "01a94290fcc5e562103dc45ce37f3ebd61ddfe82a09ee4735d4e75835bce2233",
+    "workbook": "915448f4e8b44de7678d5b663192a757f35f1c6483708e2cf3dfe3db46009c9b",
+    "fold_manifest": "be997e48551a64fcde598a3b27c4ecf25aa71921bf785aadfd1626bd30883848",
+    "v5_protocol": "d674fa823d8754235c56876b362252d437f371400555ded59879698b7fa9b225",
+    "v7_protocol": "b21b78593ae899d8235559d23592b56fed4ee4e93d91dd7cfe52d647adcc689b",
+    "v8_protocol": "8b8133c1461686c7dc7de97400c8a8e48a54a1ba3208ec1211eac9fccad714d2",
+    "v9_protocol": "d21269ce9d3a67d94b3ec90ce90bcaf72e149f7df852bbcddf4c77ce1f77629b",
+    "v7_metrics": "7ddb8d52610fb381350062526f13a4b6cd57446907fc33319e3458e98c6da656",
+    "v8_metrics": "0b7cc6200df94e8a2bc6d110436c471426aa106ae443bfc2c805eba494e7dcb9",
+    "v9_metrics": "65eec597df72e22cb3518a1b73f997d68469efc6a785a67dcb952397fa47ec0e",
+    "v7_code": "1618cf0ccb555279c38fc20b799dc796a6035c68917bfd155bbeb215f5b8d12c",
+    "v8_code": "d1306bb50205965382cc546ea858d17bdaaa326e58dc08f0087a6f7e4a15625f",
+    "v9_code": "7aa9fa5046eec370a8bb154487fd6d223c89239c2ade93298e4a82a9f79bcc2f",
+    "batch_protocol": "ab97bb5550dcbda84178464499195d5bec65b906b18b3d27d61350bffd2d4d68",
+    "batch_code": "05614ae324b34631ad709c27c2cbcc9ca9bb71a702e2d2105956cd1e16d79013"
+  }
+}
+

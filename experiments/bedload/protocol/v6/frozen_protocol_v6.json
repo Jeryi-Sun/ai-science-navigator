@@ -1,0 +1,51 @@
+{
+  "candidate_id": "BLT-SITE-OOF-ISOTONIC-SHRINK80-CURVE-06",
+  "phase": "frozen development-selected method lock",
+  "development_evidence_is_confirmatory": false,
+  "selection_provenance": "fixed 0.80 calibration strength selected after the V5 development result and a disclosed coarse sensitivity analysis; only the one-time final can confirm the claim",
+  "dependencies": {
+    "v5_protocol_sha256": "d674fa823d8754235c56876b362252d437f371400555ded59879698b7fa9b225",
+    "v5_predictions_sha256": "da3e7da3794a7c8b2bf664848ff79bb59899fd3d8564ad750d31d95c42107b82",
+    "v5_metrics_sha256": "5fbd3a5be811e2da2e8ad525be47c7c624b7d0626808b8417752b1125c0d3cda",
+    "v5_ridge_reproduction_tolerance": 1e-10
+  },
+  "method": {
+    "base_weight": 0.2,
+    "strict_oof_isotonic_calibration_weight": 0.8,
+    "blend_space": "log10 bedload",
+    "curve_projection": "target-free equal-weight increasing IsotonicRegression ordered by supplied log10 discharge within each unseen site",
+    "test_targets_available_to_method": false,
+    "calibrator_training": "strict OOF Ridge predictions and targets from training sites only, with site-balanced calibration weights",
+    "calibrator_hyperparameters": "none"
+  },
+  "primary_metric": "mean site MAE in log10 bedload",
+  "statistics": {
+    "unit": "site",
+    "bootstrap_resamples": 50000,
+    "sign_flip_permutations": 100000,
+    "random_seed": 20260716
+  },
+  "gates": {
+    "relative_improvement_minimum": 0.05,
+    "bootstrap_ci95_lower_strictly_positive": true,
+    "two_sided_sign_flip_p_strictly_below": 0.05,
+    "improved_site_fraction_minimum": 0.6,
+    "projected_monotonicity_violations": 0,
+    "worst_quartile_relative_degradation_maximum": 0.02,
+    "mean_projection_adjustment_maximum_log10": 0.05,
+    "maximum_projection_adjustment_maximum_log10": 0.75
+  },
+  "final_policy": {
+    "final_sites": 27,
+    "single_final_evaluation": true,
+    "method_revision_after_final": false,
+    "calibration_weight_revision_after_final": false,
+    "claim_if_final_passes": "bounded improvement over the strongest same-protocol baseline for unseen-site functional bedload-curve prediction on this dataset",
+    "prohibited_claims": [
+      "confirmation from development folds",
+      "universal bedload transport law",
+      "arbitrary single-point deployment",
+      "strict byte-level final unopened before V5"
+    ]
+  }
+}

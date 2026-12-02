@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "valid_question_types": [
+    "empirical",
+    "methodological",
+    "mechanistic",
+    "applied",
+    "theoretical"
+  ],
+  "quality_question_types": [
+    "missing",
+    "invalid"
+  ],
+  "colors": {
+    "empirical": "#B4DDF4",
+    "methodological": "#579FCA",
+    "mechanistic": "#DE7D82",
+    "applied": "#F0BBC1",
+    "theoretical": "#F7DC7C",
+    "missing": "#B8B8B8",
+    "invalid": "#6F6F6F"
+  },
+  "sensitivity_aliases": {
+    "thechanistic": "mechanistic"
+  },
+  "descriptions": {
+    "empirical": "Use observation or experiment to establish facts, associations, effects or distributions.",
+    "methodological": "Develop or improve a method, algorithm, measurement or experimental tool.",
+    "mechanistic": "Explain a mechanism, causal process or pathway.",
+    "applied": "Apply knowledge or methods to a specific practical task.",
+    "theoretical": "Develop a theory, mathematical model, formal explanation or proof.",
+    "missing": "The response omitted the question type.",
+    "invalid": "The response falls outside the five specified types."
+  }
+}

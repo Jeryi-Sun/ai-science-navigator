@@ -1,0 +1,16 @@
+{
+  "screen_id": "BLT-OOF-UNSUPERVISED-REGIME-CALIBRATION-SCREEN-09",
+  "phase": "107-site-only unsupervised regime calibration screen",
+  "development_csv_sha256": "01a94290fcc5e562103dc45ce37f3ebd61ddfe82a09ee4735d4e75835bce2233",
+  "development_predictions_sha256": "da3e7da3794a7c8b2bf664848ff79bb59899fd3d8564ad750d31d95c42107b82",
+  "cluster_counts": [2, 3, 4],
+  "regime_calibration_blends": [0.25, 0.5, 0.75, 1.0],
+  "calibration_weights": [0.75, 1.0],
+  "projection_strengths": [0.0, 0.5, 1.0],
+  "record_count": 72,
+  "kmeans_random_state": 20260717,
+  "kmeans_n_init": 20,
+  "minimum_training_sites_per_regime": 5,
+  "status": "development screen only; a winner requires a separate nested runner",
+  "final_or_validation_partition_accessed": false
+}

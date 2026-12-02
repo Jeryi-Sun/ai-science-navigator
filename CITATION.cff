@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this version of the AI Science Navigator software and the corresponding version of the reproduction data."
+type: software
+title: "AI Science Navigator"
+authors:
+  - name: "AI Science Navigator contributors"
+version: 1.0.0
+license: MIT
+url: "https://navigator.18-143-200-116.sslip.io/"
+abstract: "Scientific question discovery, evidence assessment, research planning and offline analysis of the associated data."

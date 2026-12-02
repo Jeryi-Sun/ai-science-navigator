@@ -1,0 +1,107 @@
+{
+  "experiment_id": "BLT-SITE-POOLED-134-NESTED-HGB-L1-CURVE-11",
+  "phase": "pooled 134-site grouped nested cross-validation with reused former-final sites",
+  "frozen_date": "2026-07-17",
+  "data": {
+    "workbook_sha256": "915448f4e8b44de7678d5b663192a757f35f1c6483708e2cf3dfe3db46009c9b",
+    "source_fold_manifest_sha256": "be997e48551a64fcde598a3b27c4ecf25aa71921bf785aadfd1626bd30883848",
+    "pooled_outer_fold_manifest_sha256": "8eead56e99f6eb7bb04e88688dfd829314c6e238295b6a6f3941a299f2066267",
+    "rows": 8117,
+    "sites": 134,
+    "source_development_rows": 6307,
+    "source_development_sites": 107,
+    "source_former_final_rows": 1810,
+    "source_former_final_sites": 27,
+    "former_final_targets_previously_scored": true,
+    "former_final_known_scoring_events_before_v11": 2,
+    "independent_final_partition_remaining": false
+  },
+  "provenance": {
+    "v8_metrics_sha256": "0b7cc6200df94e8a2bc6d110436c471426aa106ae443bfc2c805eba494e7dcb9",
+    "v8_protocol_sha256": "8b8133c1461686c7dc7de97400c8a8e48a54a1ba3208ec1211eac9fccad714d2",
+    "v8_code_sha256": "d1306bb50205965382cc546ea858d17bdaaa326e58dc08f0087a6f7e4a15625f",
+    "v6_metrics_sha256": "edc2fc2a2f17cedfdc8fb165954ae5d416f60ff150a51d6f37f93ba20c4a932a",
+    "v10_metrics_sha256": "8d51241fb0f852baa19d87205c5192e6cfd23e869d03b36d55eb0de86856edef",
+    "candidate_family_selected_from": "107-site-only V8 screen",
+    "candidate_family_selected_using_27_site_results": false,
+    "outer_fold_targets_used_for_assignment": false
+  },
+  "folds": {
+    "outer_splits": 5,
+    "inner_splits": 4,
+    "subinner_splits": 3,
+    "assignment_seed": 20260717,
+    "outer_fold_sites": [27, 27, 27, 27, 26],
+    "outer_fold_rows": [1628, 1625, 1623, 1623, 1618]
+  },
+  "baseline": {
+    "name": "unweighted Ridge with grouped inner-CV alpha selection",
+    "features": [
+      "log10_Width_m",
+      "log10_Slope",
+      "log10_Q_m3_s",
+      "log10_D16_m",
+      "log10_D50_m",
+      "log10_D84_m",
+      "log10_D90_m"
+    ],
+    "alpha_grid": [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0],
+    "row_weighting": "unweighted"
+  },
+  "candidate": {
+    "family": "monotone_hgb_l1_calibration_with_full_curve_projection",
+    "calibration_training_feature": "strict OOF Ridge prediction inside each applicable training partition",
+    "calibration_sample_weighting": "site-balanced",
+    "loss": "absolute_error",
+    "monotonic_cst": [1],
+    "max_leaf_nodes": [3, 5, 9],
+    "min_samples_leaf": [30, 100, 300],
+    "l2_regularization": [0.0, 1.0],
+    "learning_rate": 0.05,
+    "max_iter": 200,
+    "random_state": 20260717,
+    "calibration_weight": 1.0,
+    "projection_strength": 1.0,
+    "capacity_config_count": 18,
+    "inner_selection_metric": "mean site MAE in log10 bedload",
+    "inner_tie_break": [
+      "lower worst-quartile site MAE",
+      "lower config index"
+    ]
+  },
+  "primary_metric": "mean site MAE in log10 bedload over 134 strict outer-OOF sites",
+  "statistics": {
+    "unit": "site",
+    "bootstrap_resamples": 50000,
+    "sign_flip_permutations": 100000,
+    "random_seed": 20260717,
+    "comparison_count": 1,
+    "fold_scores_are_independent_samples": false
+  },
+  "gates": {
+    "relative_improvement_minimum": 0.05,
+    "bootstrap_ci95_lower_strictly_positive": true,
+    "sign_flip_p_strictly_below": 0.05,
+    "improved_site_fraction_minimum": 0.60,
+    "positive_outer_folds_minimum": 4,
+    "worst_quartile_relative_degradation_maximum": 0.02,
+    "projected_monotonicity_violations": 0,
+    "mean_projection_adjustment_maximum_log10": 0.05,
+    "maximum_projection_adjustment_maximum_log10": 0.75
+  },
+  "claim_policy": {
+    "positive_status": "pooled_nested_cv_positive_reused_data",
+    "negative_status": "pooled_nested_cv_negative_or_inconclusive",
+    "independent_confirmation_allowed": false,
+    "allowed_claim_if_positive": "across site-grouped nested cross-validation spanning 134 sites, the frozen V8 method family reduced mean site-level error relative to the same-protocol Ridge baseline",
+    "prohibited_claims": [
+      "untouched 27-site final confirmation",
+      "independent external validation",
+      "final-confirmed SOTA",
+      "universal bedload transport law",
+      "8117 independent test samples",
+      "five independent fold replicates"
+    ]
+  }
+}
+

@@ -1,0 +1,28 @@
+{
+  "candidate_id": "BLT-SITE-OOF-ISOTONIC-SHRINK80-CURVE-06",
+  "run_id": "bedload_candidate_v6_final_20260716_v1",
+  "run_root": "runs/experiments/bedload_candidate_v6_final_20260716_v1",
+  "final_open_count_before_run": 0,
+  "single_final_evaluation": true,
+  "rerun_after_final_open": false,
+  "method_revision_after_final_open": false,
+  "deterministic_method": true,
+  "calibration_weight": 0.8,
+  "base_fallback_weight": 0.2,
+  "expected_sha256": {
+    "development_csv": "01a94290fcc5e562103dc45ce37f3ebd61ddfe82a09ee4735d4e75835bce2233",
+    "workbook": "915448f4e8b44de7678d5b663192a757f35f1c6483708e2cf3dfe3db46009c9b",
+    "fold_manifest": "be997e48551a64fcde598a3b27c4ecf25aa71921bf785aadfd1626bd30883848",
+    "v5_protocol": "d674fa823d8754235c56876b362252d437f371400555ded59879698b7fa9b225",
+    "v6_protocol": "c72921e7faa5f29ed9d4da1f64843ec0e3363f91f7c4143ce0f9036957e232a6",
+    "v5_code": "6022105e7e31301c30e52d612fd3320d1700d15641cbfc8f7dd051f0e8563b03",
+    "final_code": "350a0ea623174b9fa8d3f08f0997010e2eb0642a3e69cfe9b6ef861be24c6eb9"
+  },
+  "pre_open_requirements": {
+    "all_v6_development_gates_pass": true,
+    "v6_claim_status": "v6_method_frozen_final_pending",
+    "synthetic_final_rehearsal_pass": true,
+    "formal_final_ledger_absent": true,
+    "failure_ledger_empty": true
+  }
+}

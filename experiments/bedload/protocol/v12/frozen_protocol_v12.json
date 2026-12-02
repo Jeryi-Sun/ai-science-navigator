@@ -1,0 +1,76 @@
+{
+  "candidate": {
+    "experiment_id": "BLT-SITE-POOLED-134-NESTED-HGB-L1-CURVE-11",
+    "predictions_sha256": "0acf8d68d6cdfab1cc4b09f7934584f67c7b244f3ff778015be5c233e3ac1e1a",
+    "prediction_column": "candidate_prediction",
+    "refit_allowed": false,
+    "source_server_artifact": "runs/experiments/bedload_candidate_v11_pooled_134_nested_cv_20260717_v1/artifacts/predictions.csv"
+  },
+  "claim_gate": {
+    "bootstrap_ci_lower_strictly_above": 0.0,
+    "candidate_better_than_every_eligible_direct_baseline": true,
+    "improved_site_fraction_strictly_above": 0.5,
+    "positive_outer_folds_minimum": 4,
+    "primary_relative_improvement_minimum": 0.02,
+    "sign_flip_p_strictly_below": 0.05
+  },
+  "data": {
+    "expected_rows": 8117,
+    "expected_sites": 134,
+    "features": [
+      "Width_m",
+      "Slope",
+      "Q_m3_s",
+      "D16_m",
+      "D50_m",
+      "D84_m",
+      "D90_m"
+    ],
+    "group": "River_Name",
+    "target": "log10(qb_Measured_g_s_m)",
+    "workbook_sha256": "915448f4e8b44de7678d5b663192a757f35f1c6483708e2cf3dfe3db46009c9b"
+  },
+  "experiment_id": "BLT-SITE-PUBLISHED-BASELINE-CLOSURE-12",
+  "folds": {
+    "assignment_seed": 20260717,
+    "expected_outer_fold_rows": [1628, 1625, 1623, 1623, 1618],
+    "expected_outer_fold_sites": [27, 27, 27, 27, 26],
+    "inner_splits": 4,
+    "outer_manifest_sha256": "8eead56e99f6eb7bb04e88688dfd829314c6e238295b6a6f3941a299f2066267",
+    "outer_splits": 5
+  },
+  "model_seeds": [20260717, 20260718, 20260719],
+  "models": {
+    "adjacent_families": [
+      "hist_gradient_boosting",
+      "xgboost",
+      "bagged_extra_tree",
+      "rbf_svr"
+    ],
+    "direct_2024_families": [
+      "random_forest",
+      "catboost",
+      "extra_trees",
+      "gradient_boosting",
+      "bayesian_ridge",
+      "knn"
+    ],
+    "ensembles": [
+      "voting_2024",
+      "inverse_inner_mae_2024",
+      "linear_stacking_2024",
+      "nested_best_published_tabular"
+    ],
+    "exact_2023_ann": "official_six_block_ann_seed_average",
+    "reference": "ridge"
+  },
+  "primary_comparator": "nested_best_published_tabular",
+  "primary_metric": "mean_over_sites_of_within_site_mae_log10",
+  "statistics": {
+    "bootstrap_resamples": 100000,
+    "random_seed": 20260717,
+    "sign_flip_permutations": 100000,
+    "unit": "River_Name"
+  },
+  "status": "frozen_before_v12_baseline_training"
+}

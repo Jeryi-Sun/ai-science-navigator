@@ -1,0 +1,36 @@
+{
+  "experiment_id": "BLT-SITE-POOLED-134-NESTED-HGB-L1-CURVE-11",
+  "created_date": "2026-07-17",
+  "execution_environment": "runs/experiments/bedload_baseline_reproduction_20260716_v1/env/tf215/bin/python",
+  "server_output_root": "runs/experiments/bedload_candidate_v11_pooled_134_nested_cv_20260717_v1",
+  "preflight_output_root": "runs/experiments/bedload_candidate_v11_pooled_134_nested_cv_preflight_20260717_v1",
+  "outer_fold_manifest_frozen_before_model_run": true,
+  "candidate_family_frozen_before_outer_oof_results": true,
+  "comparison_count": 1,
+  "former_final_reuse_disclosed": true,
+  "independent_confirmation_allowed": false,
+  "pre_result_implementation_fix": {
+    "stage": "before first outer-fold model fit",
+    "error": "direct CLI invoked main before target-free fold helper definitions",
+    "method_protocol_changed": false,
+    "fold_manifest_changed": false,
+    "gates_changed": false,
+    "fix": "move main invocation after helper definitions and add direct CLI self-check"
+  },
+  "expected_sha256": {
+    "workbook": "915448f4e8b44de7678d5b663192a757f35f1c6483708e2cf3dfe3db46009c9b",
+    "source_fold_manifest": "be997e48551a64fcde598a3b27c4ecf25aa71921bf785aadfd1626bd30883848",
+    "pooled_outer_fold_manifest": "8eead56e99f6eb7bb04e88688dfd829314c6e238295b6a6f3941a299f2066267",
+    "v8_metrics": "0b7cc6200df94e8a2bc6d110436c471426aa106ae443bfc2c805eba494e7dcb9",
+    "v8_protocol": "8b8133c1461686c7dc7de97400c8a8e48a54a1ba3208ec1211eac9fccad714d2",
+    "v8_code": "d1306bb50205965382cc546ea858d17bdaaa326e58dc08f0087a6f7e4a15625f",
+    "v6_metrics": "edc2fc2a2f17cedfdc8fb165954ae5d416f60ff150a51d6f37f93ba20c4a932a",
+    "v10_metrics": "8d51241fb0f852baa19d87205c5192e6cfd23e869d03b36d55eb0de86856edef",
+    "v11_protocol": "2214aa43b86a2f64c0b35d0d6dc311d0dd49bf6a5deb9b88267aaec9cd40c351",
+    "v11_code": "ce9552433d712638c063763a7b70b9f8804db91f717c175c3b95b8ffa4ca295b"
+  },
+  "public_release_portability": {
+    "note": "Code and provenance-only file hashes refer to the sanitized public files; data and fold hashes remain unchanged. Scientific gates and selection rules are unchanged.",
+    "original_changed_file_hashes": {}
+  }
+}

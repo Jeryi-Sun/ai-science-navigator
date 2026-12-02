@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "project_root": ".",
+  "topic_catalog": "data/openalex_topics.json",
+  "taxonomy": "analysis/agent123_pipeline/config/taxonomy.json",
+  "output_root": "runs/semantic-analysis",
+  "work_root": "runs/semantic-work",
+  "agent1": {
+    "runs_root": "data/discovery_runs",
+    "filter_summary": "data/filter_summary.tsv",
+    "ranked_filename": "ranked_clusters.json",
+    "open_filename": "ranked_clusters.open.filtered.json",
+    "sqlite_filename": "problem_observatory.sqlite3",
+    "agent2_queue": "data/input.filtered.json"
+  },
+  "agent2": {
+    "input": "data/input.filtered.json",
+    "sources": [
+      {
+        "source_id": "YOUR_EVIDENCE_RUN",
+        "source_type": "automatic_deep_search",
+        "agent2_model": "YOUR_EXACT_MODEL_ID",
+        "run_id": "YOUR_EVIDENCE_RUN",
+        "path": "data/evidence/dossiers.jsonl",
+        "artifact_status": "completed",
+        "audit_status": "not_required"
+      }
+    ]
+  },
+  "agent3": {
+    "managed_runs": [],
+    "legacy_inventory_root": "data/readiness",
+    "include_incomplete_progress": false
+  },
+  "expected_baseline": {}
+}
