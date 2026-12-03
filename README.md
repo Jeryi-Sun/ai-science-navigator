@@ -3,14 +3,14 @@
 <p align="center"><strong>Which scientific questions could AI help answer?</strong></p>
 
 <p align="center">
-  <a href="https://navigator.18-143-200-116.sslip.io/"><strong>🧭 Explore questions</strong></a>
-  &nbsp;·&nbsp; <a href="https://navigator.18-143-200-116.sslip.io/paper?lang=en"><strong>📖 Paper materials</strong></a>
+  <a href="https://aisciencenavigator.top/"><strong>🧭 Explore questions</strong></a>
+  &nbsp;·&nbsp; <a href="https://aisciencenavigator.top/paper?lang=en"><strong>📖 Paper materials</strong></a>
   &nbsp;·&nbsp; <a href="#reproduce-the-analysis"><strong>🧪 Reproduce the analysis</strong></a>
 </p>
 
 ![An open scientific atlas with a brass compass and a route across an engraved landscape.](docs/images/navigator-atlas.jpg)
 
-AI Science Navigator finds scientific questions in the literature, reviews what AI and other methods have already achieved, and proposes a first research test grounded in the available evidence. Each question has a stable `item_id` linking its assessment, research plan and public dossier. [Explore a question about building-integrated hydrogen production](https://navigator.18-143-200-116.sslip.io/?focus=a3_e36ab29f88e337761ad06742)
+AI Science Navigator finds scientific questions in the literature, reviews what AI and other methods have already achieved, and proposes a first research test grounded in the available evidence. Each question has a stable `item_id` linking its assessment, research plan and public dossier. [Explore a question about building-integrated hydrogen production](https://aisciencenavigator.top/?focus=a3_e36ab29f88e337761ad06742)
 
 The library contains **24,349 assessed question records**. The reviewed analysis identified **2,780 candidates**, of which **2,384** received a detailed annotation. For **966** of those questions, the literature supports a proposed AI output that could address the remaining research goal (**105**) or a specific subgoal (**861**).
 
