@@ -1,5 +1,7 @@
 # Third-party software and data
 
+The four-row assessment table at `experiments/figure5_questions.csv` is original analysis data licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its references link to works under their respective source terms.
+
 The root MIT license covers original AI Science Navigator source code. It does
 not relicense dependencies, third-party implementations, research articles or data.
 

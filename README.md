@@ -16,7 +16,7 @@ The library contains **24,349 assessed question records**. The reviewed analysis
 
 ## Reproduce the analysis
 
-Download the v1.0.0 analysis data from Zenodo and extract the archive beside the software directory. [Dataset DOI 10.5281/zenodo.24740747](https://doi.org/10.5281/zenodo.24740747)
+Extract the analysis data beside the software directory. The original analysis and the edition with the four case reviews use the same numerical source tables. [Dataset versions on Zenodo](https://doi.org/10.5281/zenodo.24740746) · [Original analysis archive](https://doi.org/10.5281/zenodo.24740747)
 
 From the software directory, run the following command with Python 3.10 or later. It uses the standard library and works offline.
 
@@ -42,6 +42,8 @@ The output includes population counts, blind-review comparisons, planning effect
 ## Four execution studies
 
 Each study evaluates a different scientific prediction. Open a protocol for its source data, evaluation split and reproduction commands.
+
+Search the four questions by title, panel or identifier in the [case assessment table](experiments/figure5_questions.csv). Each row links to the ordinary candidate and AI-opportunity filters and records the remaining target, proposed output and supporting evidence. The first three assessments are dated supplemental reviews. The acoustic-emission study addresses a subgoal of its archived question. [Public question browser](https://aisciencenavigator.top/)
 
 <table align="center">
   <tr>

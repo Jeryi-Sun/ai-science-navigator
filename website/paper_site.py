@@ -128,8 +128,8 @@ class PaperSite:
                 raise ValueError("Supply the base URL of a reviewed Navigator installation")
         self.library_url = library_url
         self.meta = json.loads((self.data / "manifest.json").read_text())
-        if self.meta["library_release"] != PUBLIC_EDITION_ID or self.meta["version"] != "1.0.0":
-            raise ValueError("This lookup requires the matching v1.0.0 analysis data")
+        if self.meta["library_release"] != PUBLIC_EDITION_ID or self.meta["version"] not in {"1.0.0", "1.1.0"}:
+            raise ValueError("This lookup requires a matching analysis archive")
         self.links = json.loads((HERE / "paper_links.json").read_text())
         for url in self.links.values():
             if url and (urlsplit(url).scheme != "https" or not urlsplit(url).netloc):
@@ -137,11 +137,14 @@ class PaperSite:
         version = self.meta["version"]
         self.downloads = {
             "records": self.data / "progress/records.csv",
+            "figure5": self.data / "execution/figure5_questions.csv",
             "index": self.data / "file_index.csv",
             "guide": self.data / "README.md",
             "code": self.data.parent / f"ai-science-navigator-v{version}.zip",
             "data": self.data.parent / f"ai-science-navigator-data-v{version}.zip",
         }
+        if version == "1.0.0" and not self.downloads["figure5"].is_file():
+            self.downloads["figure5"] = HERE.parent / "experiments/figure5_questions.csv"
 
     def response(self, path, query):
         if path == "/paper/style.css":
@@ -174,8 +177,9 @@ class PaperSite:
                 resources.append(anchor(self.links[remote], label))
             if self.downloads[kind].is_file():
                 resources.append(anchor("/paper/download/" + kind, label + " ZIP"))
-        for key, label in (("index", "File index"), ("records", "Question-level table"), ("guide", "Data guide")):
-            resources.append(anchor("/paper/download/" + key, label))
+        for key, label in (("index", "File index"), ("records", "Figure 3 question ratings"), ("figure5", "Figure 5 questions and AI outputs (CSV)"), ("guide", "Data guide")):
+            if self.downloads[key].is_file():
+                resources.append(anchor("/paper/download/" + key, label))
         counts = self.meta["counts"]
         stats = "".join(
             f"<div><dt>{label}</dt><dd>{counts[key]:,}</dd></div>"
@@ -185,10 +189,21 @@ class PaperSite:
         )
         status, result = 200, ""
         if item:
+            case_file = self.downloads["figure5"]
+            cases = _records(case_file, case_file.stat().st_mtime_ns) if case_file.is_file() else {}
+            case = cases.get(item)
+            if case is None:
+                term = item.casefold()
+                matches = [r for r in cases.values() if term in r["title"].casefold()
+                           or term in (r["panel"], "figure " + r["panel"], "fig. " + r["panel"])]
+                if len(matches) == 1:
+                    case = matches[0]
+                    item = case["item_id"]
             path = self.data / "progress/records.csv"
             row = _records(path, path.stat().st_mtime_ns).get(item)
             if row is None:
-                status, result = 404, '<p role="status">No public analysis record is available for this identifier.</p>'
+                if case is None:
+                    status, result = 404, '<p role="status">No public analysis record is available for this search.</p>'
             else:
                 levels = "".join(
                     f"<tr><th scope='row'>{label}</th><td>L{escape(row[ai])}</td>"
@@ -218,6 +233,18 @@ class PaperSite:
 <table><thead><tr><th>Assessment</th><th>AI progress</th><th>All-method progress</th></tr></thead>
 <tbody>{levels}</tbody></table><p>Figure 3 candidate · {membership[row['joint_candidate']]}<br>
 How the proposed AI output relates to the goal · {assessment}</p>{sources}{dossier}</section>"""
+            if case:
+                basis = ("Supplemental source review · " + case["progress_review_date"]
+                         if case["assessment_basis"] == "supplemental_source_review" else "Archived question assessment")
+                browser = self.library_url or "https://aisciencenavigator.top/"
+                joint = browser + "?" + urlencode({"focus": item, "preset": "joint"})
+                supported = browser + "?" + urlencode({"focus": item, "preset": "contribution"})
+                result += f"""<section class="record"><h3>Figure {escape(case['panel'])} · {escape(case['title'])}</h3>
+<p>{escape(case['execution_question'])}</p><p>{escape(basis)} · <code>{escape(item)}</code></p>
+<p>Readiness {escape(case['readiness'])} · AI progress L{escape(case['ai'])} · All-method progress L{escape(case['general'])}</p>
+<p>Remaining goal · {escape(case['remaining_target'])}</p><p>Proposed AI output · {escape(case['proposed_ai_output'])}</p>
+<p>Output alignment · {escape(case['ai_alignment'])}</p><p>{escape(case['evidence_and_scope'])}</p>
+<p>{anchor(joint, 'Check the candidate filter')} · {anchor(supported, 'Check the AI-opportunity filter')}</p></section>"""
         example = anchor("/paper?item_id=a3_e36ab29f88e337761ad06742", "Example question on solar hydrogen production")
         content = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Question assessments · AI Science Navigator</title><link rel="stylesheet" href="/paper/style.css">
@@ -228,7 +255,7 @@ How the proposed AI output relates to the goal · {assessment}</p>{sources}{doss
 <p>Among {counts['annotated_candidates']:,} annotated candidates, the literature links the proposed AI output
 to the remaining goal for {counts['direct']:,} questions and to a specific subgoal for {counts['partial']:,} others.</p></section>
 <section><h2>Look up a question</h2><form action="/paper" method="get">
-<label for="item">Question identifier</label><div class="lookup"><input id="item" name="item_id" value="{escape(item, quote=True)}" required maxlength="100">
+<label for="item">Question identifier, Figure 5 panel or study title</label><div class="lookup"><input id="item" name="item_id" value="{escape(item, quote=True)}" required maxlength="100">
 <button>Look up</button></div></form><p>{example}</p>{result}</section></main></html>"""
         return content, status
 

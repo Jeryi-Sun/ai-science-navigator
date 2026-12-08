@@ -242,8 +242,8 @@ def execution(data):
 
 def reproduce(data):
     manifest = json.loads((data / "manifest.json").read_text())
-    if manifest["version"] != "1.0.0":
-        raise ValueError("Use the v1.0.0 manuscript archive")
+    if manifest["version"] not in {"1.0.0", "1.1.0"}:
+        raise ValueError("Use a supported manuscript archive")
     results = landscape(data)
     if results["reviewed_progress"] != manifest["counts"]:
         raise ValueError("Computed cohort counts differ from the release manifest")
