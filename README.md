@@ -16,7 +16,7 @@ The library contains **24,349 assessed question records**. The reviewed analysis
 
 ## Reproduce the analysis
 
-Extract the analysis data beside the software directory. The original analysis and the edition with the four case reviews use the same numerical source tables. [Dataset versions on Zenodo](https://doi.org/10.5281/zenodo.24740746) · [Original analysis archive](https://doi.org/10.5281/zenodo.24740747)
+Download the v1.1.0 data archive and extract it beside the software directory. It contains the numerical source tables and the assessments for the four execution studies. [Reproduction data on Zenodo](https://doi.org/10.5281/zenodo.24961383)
 
 From the software directory, run the following command with Python 3.10 or later. It uses the standard library and works offline.
 
