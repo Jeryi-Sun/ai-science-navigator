@@ -128,7 +128,7 @@ class PaperSite:
                 raise ValueError("Supply the base URL of a reviewed Navigator installation")
         self.library_url = library_url
         self.meta = json.loads((self.data / "manifest.json").read_text())
-        if self.meta["library_release"] != PUBLIC_EDITION_ID or self.meta["version"] not in {"1.0.0", "1.1.0"}:
+        if self.meta["library_release"] != PUBLIC_EDITION_ID or self.meta["version"] not in {"1.0.0", "1.1.0", "1.1.1"}:
             raise ValueError("This lookup requires a matching analysis archive")
         self.links = json.loads((HERE / "paper_links.json").read_text())
         for url in self.links.values():
@@ -205,11 +205,12 @@ class PaperSite:
                 if case is None:
                     status, result = 404, '<p role="status">No public analysis record is available for this search.</p>'
             else:
+                rating_rows = (("Library and manuscript rating", "ai", "general"),) if row["progress_source"] == "literature_reassessment" else (("Original browser assessment", "library_ai", "library_general"),
+                                               ("Reviewed assessment", "ai", "general"))
                 levels = "".join(
                     f"<tr><th scope='row'>{label}</th><td>L{escape(row[ai])}</td>"
                     f"<td>L{escape(row[general])}</td></tr>"
-                    for label, ai, general in (("Original browser assessment", "library_ai", "library_general"),
-                                               ("Reviewed assessment", "ai", "general"))
+                    for label, ai, general in rating_rows
                 )
                 membership = {"yes": "Included", "no": "Outside the candidate set", "": "Outside the paired analysis"}
                 alignment = {"direct": "Directly addresses the remaining goal", "partial": "Addresses a specific subgoal",
