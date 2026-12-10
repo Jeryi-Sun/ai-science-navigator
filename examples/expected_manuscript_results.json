@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.2",
   "landscape": {
     "initial_assessments": {
       "assessed": 24349,
@@ -12,10 +12,10 @@
       "limited_ai_progress": 5261,
       "major_general_progress": 2481,
       "joint_candidates": 2780,
-      "annotated_candidates": 2384,
-      "supported": 966,
-      "partial": 861,
-      "direct": 105,
+      "annotated_candidates": 2623,
+      "supported": 1073,
+      "partial": 943,
+      "direct": 130,
       "excluded_progress": 89
     },
     "S2_valid_type_and_paired": 24188

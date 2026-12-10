@@ -128,19 +128,20 @@ class PaperSite:
                 raise ValueError("Supply the base URL of a reviewed Navigator installation")
         self.library_url = library_url
         self.meta = json.loads((self.data / "manifest.json").read_text())
-        if self.meta["library_release"] != PUBLIC_EDITION_ID or self.meta["version"] not in {"1.0.0", "1.1.0", "1.1.1"}:
+        if self.meta["library_release"] != PUBLIC_EDITION_ID or self.meta["version"] not in {"1.0.0", "1.1.0", "1.1.1", "1.1.2"}:
             raise ValueError("This lookup requires a matching analysis archive")
         self.links = json.loads((HERE / "paper_links.json").read_text())
         for url in self.links.values():
             if url and (urlsplit(url).scheme != "https" or not urlsplit(url).netloc):
                 raise ValueError("Publication links must be complete HTTPS URLs")
         version = self.meta["version"]
+        code_version = "1.1.1" if version == "1.1.2" else version
         self.downloads = {
             "records": self.data / "progress/records.csv",
             "figure5": self.data / "execution/figure5_questions.csv",
             "index": self.data / "file_index.csv",
             "guide": self.data / "README.md",
-            "code": self.data.parent / f"ai-science-navigator-v{version}.zip",
+            "code": self.data.parent / f"ai-science-navigator-v{code_version}.zip",
             "data": self.data.parent / f"ai-science-navigator-data-v{version}.zip",
         }
         if version == "1.0.0" and not self.downloads["figure5"].is_file():

@@ -12,11 +12,11 @@
 
 AI Science Navigator finds scientific questions in the literature, reviews what AI and other methods have already achieved, and proposes a first research test grounded in the available evidence. Each question has a stable `item_id` linking its assessment, research plan and public dossier. [Explore a question about building-integrated hydrogen production](https://aisciencenavigator.top/?focus=a3_e36ab29f88e337761ad06742)
 
-The library contains **24,349 assessed question records**. The reviewed analysis identified **2,780 candidates**, of which **2,384** received a detailed annotation. For **966** of those questions, the literature supports a proposed AI output that could address the remaining research goal (**105**) or a specific subgoal (**861**).
+The library contains **24,349 assessed question records**. The reviewed analysis identified **2,780 candidates**, of which **2,623** could be assessed. For **1,073** of those questions, the literature supports a proposed AI output that could address the remaining research goal (**130**) or a specific subgoal (**943**).
 
 ## Reproduce the analysis
 
-Download the v1.1.1 data archive and extract it beside the software directory. It contains the numerical source tables and the assessments for the four execution studies. [Download the final v1.1.1 dataset](https://github.com/Jeryi-Sun/ai-science-navigator/releases/download/v1.1.1/ai-science-navigator-data-v1.1.1.zip) · [Question library mirror](https://aisciencenavigator.top/paper/download/data)
+Download the v1.1.2 data archive and extract it beside the software directory. It contains the numerical source tables and the assessments for the four execution studies. [Zenodo v1.1.2](https://doi.org/10.5281/zenodo.25038590) · [Download the final dataset](https://zenodo.org/records/25038590/files/ai-science-navigator-data-v1.1.2.zip?download=1) · [Question library mirror](https://aisciencenavigator.top/paper/download/data)
 
 From the software directory, run the following command with Python 3.10 or later. It uses the standard library and works offline.
 
