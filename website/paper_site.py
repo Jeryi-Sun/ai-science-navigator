@@ -135,12 +135,12 @@ class PaperSite:
             if url and (urlsplit(url).scheme != "https" or not urlsplit(url).netloc):
                 raise ValueError("Publication links must be complete HTTPS URLs")
         version = self.meta["version"]
-        code_version = "1.1.1" if version in {"1.1.2", "1.1.3"} else version
+        self.code_version = {"1.1.2": "1.1.1", "1.1.3": "1.1.1", "1.1.4": "1.1.5"}.get(version, version)
         self.downloads = {
             "records": self.data / "progress/records.csv",
             "index": self.data / "file_index.csv",
             "guide": self.data / "README.md",
-            "code": self.data.parent / f"ai-science-navigator-v{code_version}.zip",
+            "code": self.data.parent / f"ai-science-navigator-v{self.code_version}.zip",
             "data": self.data.parent / f"ai-science-navigator-data-v{version}.zip",
         }
 
@@ -189,7 +189,7 @@ class PaperSite:
         )
         status, result = 200, ""
         if item:
-            case_file = self.downloads["figure5"]
+            case_file = self.data / "execution/figure5_questions.csv"
             cases = _records(case_file, case_file.stat().st_mtime_ns) if case_file.is_file() else {}
             case = cases.get(item)
             if case is None:
@@ -250,7 +250,7 @@ How the proposed AI output relates to the goal · {assessment}</p>{sources}{doss
         content = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Question assessments · AI Science Navigator</title><link rel="stylesheet" href="/paper/style.css">
 <header><b>AI Science Navigator</b><nav>{anchor(self.library_url, 'Question browser') if self.library_url else ''}</nav></header><main>
-<h1>Question assessments</h1><p>Research data and software · v{escape(self.meta['version'])}</p>
+<h1>Question assessments</h1><p>Research data v{escape(self.meta['version'])} · Software v{escape(self.code_version)}</p>
 <section><h2>Code and data</h2><div class="resources">{' '.join(resources)}</div></section>
 <section><h2>Analysis population</h2><dl>{stats}</dl>
 <p>Among {counts['annotated_candidates']:,} annotated candidates, the literature links the proposed AI output
