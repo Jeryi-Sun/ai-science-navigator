@@ -43,7 +43,7 @@ The output includes population counts, blind-review comparisons, planning effect
 
 Each study evaluates a different scientific prediction. Open a protocol for its source data, evaluation split and reproduction commands.
 
-Search the four questions by title, panel or identifier in the [case assessment table](experiments/figure5_questions.csv). Each row links to the ordinary candidate and AI-opportunity filters and records the remaining target, proposed output and supporting evidence. The first three assessments are dated supplemental reviews. The acoustic-emission study addresses a subgoal of its archived question. [Public question browser](https://aisciencenavigator.top/)
+Search the four questions by title, panel or identifier in the [case assessment table on Zenodo (v1.1.4)](https://zenodo.org/records/25151983/files/figure5_questions.csv?download=1). Each row links to the ordinary candidate and AI-opportunity filters and records the remaining target, proposed output and supporting evidence. The first three assessments are dated supplemental reviews. The acoustic-emission study addresses a subgoal of its archived question. [Public question browser](https://aisciencenavigator.top/)
 
 <table align="center">
   <tr>

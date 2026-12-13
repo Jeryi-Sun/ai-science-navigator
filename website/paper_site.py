@@ -138,18 +138,17 @@ class PaperSite:
         code_version = "1.1.1" if version in {"1.1.2", "1.1.3"} else version
         self.downloads = {
             "records": self.data / "progress/records.csv",
-            "figure5": self.data / "execution/figure5_questions.csv",
             "index": self.data / "file_index.csv",
             "guide": self.data / "README.md",
             "code": self.data.parent / f"ai-science-navigator-v{code_version}.zip",
             "data": self.data.parent / f"ai-science-navigator-data-v{version}.zip",
         }
-        if version == "1.0.0" and not self.downloads["figure5"].is_file():
-            self.downloads["figure5"] = HERE.parent / "experiments/figure5_questions.csv"
 
     def response(self, path, query):
         if path == "/paper/style.css":
             return 200, "text/css; charset=utf-8", (HERE / "paper.css").read_bytes(), []
+        if path == "/paper/download/figure5" and self.links.get("figure5"):
+            return 302, "text/plain; charset=utf-8", b"", [("Location", self.links["figure5"])]
         if path.startswith("/paper/download/"):
             file = self.downloads.get(path.removeprefix("/paper/download/"))
             if file and file.is_file():
@@ -178,7 +177,7 @@ class PaperSite:
                 resources.append(anchor(self.links[remote], label))
             if self.downloads[kind].is_file():
                 resources.append(anchor("/paper/download/" + kind, label + " ZIP"))
-        for key, label in (("index", "File index"), ("records", "Figure 3 question ratings"), ("figure5", "Figure 5 questions and AI outputs (CSV)"), ("guide", "Data guide")):
+        for key, label in (("index", "File index"), ("records", "Figure 3 question ratings"), ("guide", "Data guide")):
             if self.downloads[key].is_file():
                 resources.append(anchor("/paper/download/" + key, label))
         counts = self.meta["counts"]

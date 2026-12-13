@@ -1,6 +1,6 @@
 # Third-party software and data
 
-The four-row assessment table at `experiments/figure5_questions.csv` is original analysis data licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its references link to works under their respective source terms.
+The [Figure 5 assessment table on Zenodo](https://zenodo.org/records/25151983/files/figure5_questions.csv?download=1) is original analysis data licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its references link to works under their respective source terms.
 
 The root MIT license covers original AI Science Navigator source code. It does
 not relicense dependencies, third-party implementations, research articles or data.
