@@ -16,7 +16,7 @@ The library contains **24,349 assessed question records**. The reviewed analysis
 
 ## Reproduce the analysis
 
-Download the v1.1.2 data archive and extract it beside the software directory. It contains the numerical source tables and the assessments for the four execution studies. [Zenodo v1.1.2](https://doi.org/10.5281/zenodo.25038590) · [Download the final dataset](https://zenodo.org/records/25038590/files/ai-science-navigator-data-v1.1.2.zip?download=1) · [Question library mirror](https://aisciencenavigator.top/paper/download/data)
+Download the v1.1.4 data archive and extract it beside the software directory. It contains the numerical source tables and the assessments for the four execution studies. [Zenodo v1.1.4](https://doi.org/10.5281/zenodo.25151983) · [Download the final dataset](https://zenodo.org/records/25151983/files/ai-science-navigator-data-v1.1.4.zip?download=1) · [Question library mirror](https://aisciencenavigator.top/paper/download/data)
 
 From the software directory, run the following command with Python 3.10 or later. It uses the standard library and works offline.
 

@@ -1,5 +1,5 @@
 {
-  "version": "1.1.2",
+  "version": "1.1.4",
   "landscape": {
     "initial_assessments": {
       "assessed": 24349,
@@ -77,6 +77,24 @@
       "E2_minus_E0": 0.09375,
       "E2_minus_E3": 0.09375,
       "E2_minus_E1": 0.21875
+    },
+    "focused_diagnosis": {
+      "status_set_instance_f1": {
+        "E2_minus_E0": 0.35040122892235565,
+        "E2_minus_E3": 0.040954481095326165
+      },
+      "prioritized_instance_f1": {
+        "E2_minus_E0": 0.341471048513302,
+        "E2_minus_E3": 0.09997764363961548
+      }
+    },
+    "retrospective": {
+      "retained_pairs": 354,
+      "preference": 0.045682001614205006,
+      "ci95": [
+        -0.020113666935700835,
+        0.11179042238364272
+      ]
     }
   },
   "execution": {
@@ -106,11 +124,10 @@
       "gain_percentage_points": 29.34126941338757
     },
     "holm_adjusted": {
-      "acoustic_d": 1.8189894035458565e-11,
-      "b": 0.00033999966000034,
       "a": 0.00033999966000034,
+      "b": 0.00033999966000034,
       "c": 0.020825979174020827,
-      "archived_alloy_d": 0.125
+      "acoustic_d": 1.8189894035458565e-11
     }
   }
 }

@@ -3,9 +3,10 @@
 import argparse
 import csv
 import json
+import random
 from collections import Counter, defaultdict
 from itertools import combinations
-from math import comb
+from math import ceil, comb, floor
 from pathlib import Path
 from statistics import mean
 
@@ -122,6 +123,61 @@ def holm(raw):
     return adjusted
 
 
+def supplementary_planning(data):
+    scores = defaultdict(dict)
+    metrics = {"human_status_derived": "status_set_instance_f1",
+               "human_prioritized": "prioritized_instance_f1"}
+    for row in read(data, "planning/diagnosis_scores.csv"):
+        sets = [set(filter(None, row[k].split("|"))) for k in ("actual", "predicted")]
+        total = sum(map(len, sets))
+        value = 2 * len(sets[0] & sets[1]) / total if total else 1.0
+        group = scores[metrics[row["reference"]], row["model"], row["condition"]]
+        if row["question"] in group or abs(value - float(row["instance_f1"])) > 1e-12:
+            raise ValueError("Repeated diagnostic score or disagreement with reference sets")
+        group[row["question"]] = value
+    effects = defaultdict(dict)
+    for row in read(data, "planning/bottleneck_inference.csv"):
+        metric, contrast, model = row["metric"], row["comparison"], row["model"]
+        if row["estimate_type"] == "model":
+            treated = scores[metric, model, "E2"]
+            control = scores[metric, model, contrast[-2:]]
+            if len(treated) != 71 or treated.keys() != control.keys():
+                raise ValueError("Focused diagnosis requires 71 paired questions per model")
+            effect = mean(treated[q] - control[q] for q in treated)
+            if abs(effect - float(row["effect"])) > 1e-12:
+                raise ValueError("Per-model diagnostic contrast differs from the archived estimate")
+            effects[metric, contrast][model] = effect
+    if len(scores) != 36 or len(effects) != 4 or any(len(m) != 6 for m in effects.values()):
+        raise ValueError("Incomplete focused diagnostic assessment")
+    gains = {metric: {c: mean(effects[metric, c].values()) for c in ("E2_minus_E0", "E2_minus_E3")}
+             for metric in metrics.values()}
+
+    # Reproduce the original model order and within-model pair order for the bootstrap.
+    estimates = read(data, "planning/retrospective.csv")
+    models = [r["model"] for r in estimates if r["estimate_type"] == "model"]
+    pairs = read(data, "planning/retrospective_pairs.csv")
+    values = {m: [int(r["preference_score"]) for r in pairs
+                  if r["model"] == m and r["recall_clean"] == "1"] for m in models}
+    total = sum(map(len, values.values()))
+    if len(pairs) != 360 or len(models) != 6 or total != 354:
+        raise ValueError("Unexpected retrospective comparison population")
+    estimate = mean(mean(v) for v in values.values())
+    # Original seed, zero-based analysis index and recall-screening offset.
+    rng = random.Random(20260731 + 3 + 100)
+    draws = []
+    for _ in range(5000):
+        sample = [rng.choice(models) for _ in models]
+        draws.append(mean(sum(rng.choice(values[m]) for _ in values[m]) / len(values[m]) for m in sample))
+    draws.sort()
+    interval = [draws[floor(0.025 * len(draws))], draws[ceil(0.975 * len(draws)) - 1]]
+    pooled = next(r for r in estimates if r["estimate_type"] == "pooled")
+    if any(abs(value - float(pooled[key])) > 1e-12 for key, value in
+           zip(("paired_preference_score", "ci95_low", "ci95_high"), [estimate, *interval])):
+        raise ValueError("Retrospective preference or interval differs from the archived estimate")
+    return {"focused_diagnosis": gains,
+            "retrospective": {"retained_pairs": total, "preference": estimate, "ci95": interval}}
+
+
 def planning(data):
     pairs = read(data, "planning/proposal_pairs.csv")
     reviewed = [r for r in pairs if r["human_override"] == "True"]
@@ -236,22 +292,26 @@ def execution(data):
             "scale_preserved_accuracy": method,
             "gain_percentage_points": 100 * (method - baseline),
         },
-        "holm_adjusted": corrected,
+        # Use the full correction family above and report only the four Fig. 5 panels.
+        "holm_adjusted": {key: corrected[key] for key in ("a", "b", "c", "acoustic_d")},
     }
 
 
 def reproduce(data):
     manifest = json.loads((data / "manifest.json").read_text())
-    if manifest["version"] not in {"1.0.0", "1.1.0", "1.1.1", "1.1.2"}:
+    if manifest["version"] not in {"1.0.0", "1.1.0", "1.1.1", "1.1.2", "1.1.3", "1.1.4"}:
         raise ValueError("Use a supported manuscript archive")
     results = landscape(data)
     if results["reviewed_progress"] != manifest["counts"]:
         raise ValueError("Computed cohort counts differ from the release manifest")
+    planning_results = planning(data)
+    if manifest["version"] in {"1.1.3", "1.1.4"}:
+        planning_results.update(supplementary_planning(data))
     return {
         "version": manifest["version"],
         "landscape": results,
         "blinded_review": blinded_review(data),
-        "planning": planning(data),
+        "planning": planning_results,
         "execution": execution(data),
     }
 
