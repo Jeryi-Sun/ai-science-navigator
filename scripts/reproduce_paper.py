@@ -299,13 +299,13 @@ def execution(data):
 
 def reproduce(data):
     manifest = json.loads((data / "manifest.json").read_text())
-    if manifest["version"] not in {"1.0.0", "1.1.0", "1.1.1", "1.1.2", "1.1.3", "1.1.4"}:
+    if manifest["version"] not in {"1.0.0", "1.1.0", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.2.0"}:
         raise ValueError("Use a supported manuscript archive")
     results = landscape(data)
     if results["reviewed_progress"] != manifest["counts"]:
         raise ValueError("Computed cohort counts differ from the release manifest")
     planning_results = planning(data)
-    if manifest["version"] in {"1.1.3", "1.1.4"}:
+    if manifest["version"] in {"1.1.3", "1.1.4", "1.2.0"}:
         planning_results.update(supplementary_planning(data))
     return {
         "version": manifest["version"],

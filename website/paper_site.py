@@ -128,7 +128,7 @@ class PaperSite:
                 raise ValueError("Supply the base URL of a reviewed Navigator installation")
         self.library_url = library_url
         self.meta = json.loads((self.data / "manifest.json").read_text())
-        if self.meta["library_release"] != PUBLIC_EDITION_ID or self.meta["version"] not in {"1.0.0", "1.1.0", "1.1.1", "1.1.2", "1.1.3", "1.1.4"}:
+        if self.meta["library_release"] != PUBLIC_EDITION_ID or self.meta["version"] not in {"1.0.0", "1.1.0", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.2.0"}:
             raise ValueError("This lookup requires a matching analysis archive")
         self.links = json.loads((HERE / "paper_links.json").read_text())
         for url in self.links.values():
@@ -235,13 +235,11 @@ class PaperSite:
 <tbody>{levels}</tbody></table><p>Figure 3 candidate · {membership[row['joint_candidate']]}<br>
 How the proposed AI output relates to the goal · {assessment}</p>{sources}{dossier}</section>"""
             if case:
-                basis = ("Supplemental source review · " + case["progress_review_date"]
-                         if case["assessment_basis"] == "supplemental_source_review" else "Archived question assessment")
                 browser = self.library_url or "https://aisciencenavigator.top/"
                 joint = browser + "?" + urlencode({"focus": item, "preset": "joint"})
                 supported = browser + "?" + urlencode({"focus": item, "preset": "contribution"})
-                result += f"""<section class="record"><h3>Figure {escape(case['panel'])} · {escape(case['title'])}</h3>
-<p>{escape(case['execution_question'])}</p><p>{escape(basis)} · <code>{escape(item)}</code></p>
+                result += f"""<section class="record"><h3>Figure {escape(case['panel'].upper())} · {escape(case['title'])}</h3>
+<p>{escape(case['execution_question'])}</p><p>AI Science Navigator · <code>{escape(item)}</code></p>
 <p>Readiness {escape(case['readiness'])} · AI progress L{escape(case['ai'])} · All-method progress L{escape(case['general'])}</p>
 <p>Remaining goal · {escape(case['remaining_target'])}</p><p>Proposed AI output · {escape(case['proposed_ai_output'])}</p>
 <p>Output alignment · {escape(case['ai_alignment'])}</p><p>{escape(case['evidence_and_scope'])}</p>

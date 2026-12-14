@@ -16,7 +16,7 @@ The library contains **24,349 assessed question records**. The reviewed analysis
 
 ## Reproduce the analysis
 
-Use [software v1.1.5](https://github.com/Jeryi-Sun/ai-science-navigator/releases/tag/v1.1.5) with the v1.1.4 data archive. Extract the archive beside the software directory. It contains the numerical source tables and the assessments for the four execution studies. [Zenodo v1.1.4](https://doi.org/10.5281/zenodo.25151983) · [Download the final dataset](https://zenodo.org/records/25151983/files/ai-science-navigator-data-v1.1.4.zip?download=1) · [Question library mirror](https://aisciencenavigator.top/paper/download/data)
+Use [software v1.2.0](https://github.com/Jeryi-Sun/ai-science-navigator/releases/tag/v1.2.0) with the v1.2.0 data archive. Extract the archive beside the software directory. It contains the numerical source tables and the assessments for the four execution studies. [Zenodo v1.2.0](https://doi.org/10.5281/zenodo.25184794) · [Download the final dataset](https://zenodo.org/records/25184794/files/ai-science-navigator-data-v1.2.0.zip?download=1) · [Question library mirror](https://aisciencenavigator.top/paper/download/data)
 
 From the software directory, run the following command with Python 3.10 or later. It uses the standard library and works offline.
 
@@ -43,7 +43,7 @@ The output includes population counts, blind-review comparisons, planning effect
 
 Each study evaluates a different scientific prediction. Open a protocol for its source data, evaluation split and reproduction commands.
 
-Search the four questions by title, panel or identifier in the [case assessment table on Zenodo (v1.1.4)](https://zenodo.org/records/25151983/files/figure5_questions.csv?download=1). Each row links to the ordinary candidate and AI-opportunity filters and records the remaining target, proposed output and supporting evidence. The first three assessments are dated supplemental reviews. The acoustic-emission study addresses a subgoal of its archived question. [Public question browser](https://aisciencenavigator.top/)
+Search the four questions by title, panel or identifier in the [case assessment table on Zenodo (v1.2.0)](https://zenodo.org/records/25184794/files/figure5_questions.csv?download=1). Each row links the assessed question to the specific task tested, its readiness and progress ratings, the proposed AI output, and the supporting publications and datasets. [Public question browser](https://aisciencenavigator.top/)
 
 <table align="center">
   <tr>
