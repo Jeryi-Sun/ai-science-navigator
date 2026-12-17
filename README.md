@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://aisciencenavigator.top/"><strong>🧭 Explore questions</strong></a>
   &nbsp;·&nbsp; <a href="https://aisciencenavigator.top/paper?lang=en"><strong>📖 Paper materials</strong></a>
+  &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/Jeryi/ai-science-navigator"><strong>🤗 Hugging Face dataset</strong></a>
   &nbsp;·&nbsp; <a href="#reproduce-the-analysis"><strong>🧪 Reproduce the analysis</strong></a>
 </p>
 
@@ -13,6 +14,24 @@
 AI Science Navigator finds scientific questions in the literature, reviews what AI and other methods have already achieved, and proposes a first research test grounded in the available evidence. Each question has a stable `item_id` linking its assessment, research plan and public dossier. [Explore a question about building-integrated hydrogen production](https://aisciencenavigator.top/?focus=a3_e36ab29f88e337761ad06742)
 
 The library contains **24,349 assessed question records**. The reviewed analysis identified **2,780 candidates**, of which **2,623** could be assessed. For **1,073** of those questions, the literature supports a proposed AI output that could address the remaining research goal (**130**) or a specific subgoal (**943**).
+
+## Load the question library
+
+The [Hugging Face dataset](https://huggingface.co/datasets/Jeryi/ai-science-navigator) includes **23,266 public question records** across 24 fields. Each row contains the question, its readiness assessment, AI and overall scientific progress ratings, a proposed research route and a link to the evidence. The remaining 1,083 records are available as aggregate counts.
+
+```bash
+python -m pip install datasets
+```
+
+```python
+from datasets import load_dataset
+
+questions = load_dataset("Jeryi/ai-science-navigator", split="train")
+print(questions[0]["question"])
+print(questions[0]["question_url"])
+```
+
+The default `questions` table uses a single `train` split for all public records. To load the supporting references, pass `"contribution_evidence"` as the second argument to `load_dataset` and join on `item_id`.
 
 ## Reproduce the analysis
 
